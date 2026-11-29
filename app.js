@@ -1,3 +1,9 @@
+// Google Analytics init (moved out of inline script for strict CSP compliance)
+window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-JE53G6HM71');
+
 document.addEventListener("DOMContentLoaded", () => {
   window.portfolioProjects = window.portfolioProjects || {};
 
@@ -370,6 +376,14 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+    // Apply localized input/textarea placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (strings[key] !== undefined) {
+        el.setAttribute('placeholder', strings[key]);
+      }
+    });
+
     // Special: split comma-separated skills into dynamic pills
     document.querySelectorAll('[data-skills-pills]').forEach(el => {
       const key = el.getAttribute('data-skills-pills');
@@ -438,6 +452,72 @@ document.addEventListener("DOMContentLoaded", () => {
         themeToggle.textContent = isDark ? strings['theme.light'] : strings['theme.dark'];
       } else {
         themeToggle.textContent = isDark ? "light mode" : "dark mode";
+      }
+    });
+  }
+
+  // ==========================================================================
+  // QUOTE / INQUIRY FORM (WEB3FORMS AJAX)
+  // ==========================================================================
+
+  document.querySelectorAll('[data-quote-focus="true"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setTimeout(() => {
+        document.getElementById('qf-name')?.focus();
+      }, 60);
+    });
+  });
+
+  const quoteForm = document.getElementById("muen-quote-form");
+  const quoteSubmitBtn = document.getElementById("qf-submit");
+  const quoteStatus = document.getElementById("qf-status");
+
+  if (quoteForm && quoteSubmitBtn && quoteStatus) {
+    let isSubmittingQuote = false;
+    quoteForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isSubmittingQuote) return;
+      isSubmittingQuote = true;
+      const strings = (window.translations && window.translations[window.currentLang || 'en']) || {};
+
+      quoteStatus.classList.remove("visible", "error");
+      quoteSubmitBtn.disabled = true;
+      quoteSubmitBtn.textContent = strings["contact.form.sending"] || "Sending...";
+
+      const formData = new FormData(quoteForm);
+      const senderName = (formData.get("name") || "").toString().trim();
+      const senderStudio = (formData.get("studio") || "").toString().trim();
+      const senderService = (formData.get("service") || "Inquiry").toString().trim();
+      const senderEmail = (formData.get("email") || "").toString().trim();
+
+      formData.set("subject", `[muen.studio] ${senderService} — ${senderStudio ? `${senderName} (${senderStudio})` : senderName}`);
+      if (senderEmail) {
+        formData.set("replyto", senderEmail);
+      }
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Accept": "application/json" },
+          body: formData
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          quoteForm.reset();
+          quoteStatus.textContent = strings["contact.form.success"] || "Thank you — your inquiry has been delivered.";
+          quoteStatus.classList.add("visible");
+        } else {
+          throw new Error(data.message || "Submission failed");
+        }
+      } catch (err) {
+        console.error("Form submission error:", err);
+        quoteStatus.textContent = strings["contact.form.error"] || "Could not send automatically. Please email muenstudio.office@gmail.com directly.";
+        quoteStatus.classList.add("visible", "error");
+      } finally {
+        isSubmittingQuote = false;
+        quoteSubmitBtn.disabled = false;
+        quoteSubmitBtn.textContent = strings["contact.form.submit"] || "Send Project Inquiry →";
       }
     });
   }
