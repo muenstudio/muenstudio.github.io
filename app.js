@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
       
       card.innerHTML = `
         <div class="project-card-image-wrap">
-          <img src="${escapeHtml(imgPath)}" alt="${escapeHtml(translatedTitle)}" class="project-card-image" decoding="async" width="720" height="405" loading="${renderedCount === 1 ? 'eager' : 'lazy'}">
+          <img src="${escapeHtml(imgPath)}" alt="${escapeHtml(translatedTitle)} — ${escapeHtml(project.location || 'MUEN Studio')} | BIM &amp; Architecture" class="project-card-image" decoding="async" width="720" height="405" loading="${renderedCount === 1 ? 'eager' : 'lazy'}">
         </div>
         <div class="project-card-caption">
           ${escapeHtml(project.year)} | ${escapeHtml(translatedTitle.toLowerCase())}
@@ -235,7 +235,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const picture = document.createElement("picture");
       const img = document.createElement("img");
       img.className = "project-detail-image";
-      img.alt = `${project.title.trim()} · ${index + 1}`;
+      img.alt = `${project.title.trim()} (${project.location || 'MUEN Studio'}) · Sheet ${index + 1} — MUEN Studio BIM Architecture`;
       img.loading = index === 0 ? "eager" : "lazy";
       img.decoding = "async";
 

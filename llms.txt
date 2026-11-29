@@ -1,0 +1,18 @@
+# muen.studio — MUEN Studio (Muzaffer Enes Bulgay)
+
+> Remote BIM, Scan-to-BIM, HBIM, and Restoration Architecture Studio based in Foligno / Rome, Italy (CET / UTC+1).
+
+## Core Profile
+- **Principal**: Muzaffer Enes Bulgay, M.Sc. Architecture — Restoration & Conservation (Sapienza University of Rome, 110/110)
+- **Experience**: 8+ years daily Autodesk Revit & BIM production across Italy (AthenArchitecture S.r.l.), Germany (Alphabet Planung GmbH), and Turkey (H2N Architecture, Nokta Grup Architecture).
+- **Direct Contact**: muenstudio.office@gmail.com | +39 351 964 45 61
+- **Website**: https://muenstudio.github.io/
+- **LinkedIn**: https://linkedin.com/in/muzaffer-enes-bulgay
+
+## Services & Dedicated Pages
+- [Scan-to-BIM (E57, RCP, RCS to Native Revit)](https://muenstudio.github.io/scan-to-bim/): Registered point cloud processing, LOD 200–400 native Autodesk Revit models (versions 2021–2026), measured 2D DWG/PDF drawings, and scan deviation/gap QA reports.
+- [HBIM & Heritage BIM Documentation](https://muenstudio.github.io/hbim-heritage-bim/): Zero-decimation photogrammetry (Agisoft Metashape, ReCap Pro at 3 mm grid), irregular historic masonry & vault modeling, ICOMOS-compliant Shared Parameters, and automated View Filter pathology diagnostics.
+- [Remote Revit BIM Modeling & Studio Overflow](https://muenstudio.github.io/revit-bim-support/): White-label Revit modeling inside studio `.RTE` templates, custom parametric `.RFA` families, construction detail packages, and Navisworks clash detection in the European CET timezone.
+
+## Flagship Case Study
+- **Integrated HBIM for Heritage Conservation: Taksiyarhis Church (Kayaköy)** — 512M+ photogrammetric points, 3 mm grid resolution, LOD 350+ parametric Revit HBIM, 22 custom Shared Parameters, Sapienza Final Grade 110/110.

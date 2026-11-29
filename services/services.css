@@ -928,3 +928,86 @@ body.dark-mode #contact-view {
     grid-template-columns: 1fr;
   }
 }
+
+/* --------------------------------------------------------------------------
+   DEDICATED SEO SUBPAGES & SPEC SHEET LINKS
+   -------------------------------------------------------------------------- */
+
+.srv-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--sheet-rule);
+}
+
+.srv-card-footer .srv-spec-tag {
+  padding-top: 0;
+  border-top: none;
+}
+
+.srv-card-link {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--sheet-rule);
+  white-space: nowrap;
+  transition: border-color 0.18s ease, opacity 0.18s ease;
+}
+
+.srv-card-link:hover {
+  border-color: var(--text-primary);
+}
+
+.seo-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sheet-faint);
+  margin-bottom: 14px;
+}
+
+.seo-breadcrumb a {
+  color: var(--text-primary);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.18s ease;
+}
+
+.seo-breadcrumb a:hover {
+  border-bottom-color: var(--text-primary);
+}
+
+.seo-faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--sheet-rule);
+}
+
+.seo-faq-item {
+  border-bottom: 1px solid var(--sheet-rule);
+  padding: 16px 0;
+}
+
+.seo-faq-item h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+  letter-spacing: -0.01em;
+}
+
+.seo-faq-item p {
+  font-size: 11.5px;
+  line-height: 1.68;
+  color: var(--sheet-muted);
+  max-width: 74ch;
+}
+
