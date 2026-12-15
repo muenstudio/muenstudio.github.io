@@ -64,7 +64,12 @@ document.addEventListener("DOMContentLoaded", () => {
         card.href = "javascript:void(0)";
         card.style.cursor = "default";
       } else {
-        card.href = `#project/${slug}`;
+        card.href = `projects/${slug}/`;
+        card.addEventListener("click", event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          window.location.hash = `project/${slug}`;
+        });
       }
       card.className = "project-card";
       const coverImgFile = project.coverImage || project.images[0] || 'image1.webp';
@@ -235,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const picture = document.createElement("picture");
       const img = document.createElement("img");
       img.className = "project-detail-image";
-      img.alt = `${project.title.trim()} (${project.location || 'MUEN Studio'}) · Sheet ${index + 1} — MUEN Studio BIM Architecture`;
+      img.alt = `${project.title.trim()} · Sheet ${index + 1} — MUEN Studio BIM Architecture`;
       img.loading = index === 0 ? "eager" : "lazy";
       img.decoding = "async";
 
