@@ -2,7 +2,7 @@
 window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
 gtag('js', new Date());
-gtag('config', 'G-JE53G6HM71');
+if (location.hostname === 'muenstudio.github.io') gtag('config', 'G-JE53G6HM71');
 
 document.addEventListener("DOMContentLoaded", () => {
   const safeStorage = {
@@ -41,5 +41,14 @@ document.addEventListener("DOMContentLoaded", () => {
       safeStorage.setItem("theme", nextDark ? "dark" : "light");
       applyTheme();
     });
+  }
+});
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href]");
+  if (!link || location.hostname !== "muenstudio.github.io" || link.hash !== "#contact") return;
+  const service = new URL(link.href).searchParams.get("service");
+  if (["scan", "hbim", "revit"].includes(service)) {
+    gtag("event", "service_inquiry_click", { service_type: service });
   }
 });

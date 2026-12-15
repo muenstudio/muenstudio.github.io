@@ -2,7 +2,7 @@
 window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
 gtag('js', new Date());
-gtag('config', 'G-JE53G6HM71');
+if (location.hostname === 'muenstudio.github.io') gtag('config', 'G-JE53G6HM71');
 
 document.addEventListener("DOMContentLoaded", () => {
   window.portfolioProjects = window.portfolioProjects || {};
@@ -473,6 +473,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const quoteStatus = document.getElementById("qf-status");
 
   if (quoteForm && quoteSubmitBtn && quoteStatus) {
+    const serviceField = quoteForm.elements.namedItem("service");
+    const requested = new URLSearchParams(location.search).get("service");
+    const serviceOptions = new Map([
+      ["scan", "Scan-to-BIM (E57/RCP to Revit)"],
+      ["hbim", "Revit & HBIM Modeling"],
+      ["revit", "Technical Detailing & Studio Overflow"]
+    ]);
+    if (location.hash === "#contact" && serviceOptions.has(requested)) {
+      serviceField.value = serviceOptions.get(requested);
+    }
+
     let isSubmittingQuote = false;
     quoteForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -504,6 +515,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const data = await res.json();
 
         if (res.ok && data.success) {
+          if (location.hostname === "muenstudio.github.io") {
+            const category = [...serviceOptions].find(([, label]) => label === senderService);
+            gtag("event", "generate_lead", {
+              service_type: category?.[0] || (senderService === "CAD Drafting & Survey Documentation" ? "cad" : "general")
+            });
+          }
           quoteForm.reset();
           quoteStatus.textContent = strings["contact.form.success"] || "Thank you — your inquiry has been delivered.";
           quoteStatus.classList.add("visible");
