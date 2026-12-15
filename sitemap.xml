@@ -1,22 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://muenstudio.github.io/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-1/previews/cover-thumb.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-2/previews/cover-thumb.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-3/previews/cover-thumb.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-4/previews/cover-thumb.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-5/previews/cover-thumb.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-6/previews/cover-thumb.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-7/previews/cover-thumb.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-8/previews/cover-thumb.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-9/previews/cover-thumb.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-10/previews/cover-thumb.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-11/previews/cover-thumb.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/previews/cover-thumb.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-13/previews/cover-thumb.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://muenstudio.github.io/scan-to-bim/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/scan.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/revit.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://muenstudio.github.io/hbim-heritage-bim/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/heritage.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/assembly.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://muenstudio.github.io/revit-bim-support/</loc>

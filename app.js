@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
       
       card.innerHTML = `
         <div class="project-card-image-wrap">
-          <img src="${escapeHtml(imgPath)}" alt="${escapeHtml(translatedTitle)} — ${escapeHtml(project.location || 'MUEN Studio')} | BIM &amp; Architecture" class="project-card-image" decoding="async" width="720" height="405" loading="${renderedCount === 1 ? 'eager' : 'lazy'}">
+          <img src="${escapeHtml(imgPath)}" alt="${escapeHtml(translatedTitle.trim())}" class="project-card-image" decoding="async" width="720" height="405" loading="${renderedCount === 1 ? 'eager' : 'lazy'}">
         </div>
         <div class="project-card-caption">
           ${escapeHtml(project.year)} | ${escapeHtml(translatedTitle.toLowerCase())}
