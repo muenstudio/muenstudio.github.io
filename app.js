@@ -481,6 +481,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const serviceField = quoteForm.elements.namedItem("service");
     const requested = new URLSearchParams(location.search).get("service");
     const serviceOptions = new Map([
+      ["family", "Simple Revit family"],
+      ["cadmodel", "CAD or PDF to Revit"],
+      ["facade", "Facade drawing"],
+      ["training", "Revit and AI training"],
       ["scan", "Scan-to-BIM (E57/RCP to Revit)"],
       ["hbim", "Revit & HBIM Modeling"],
       ["revit", "Technical Detailing & Studio Overflow"]
@@ -488,7 +492,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (location.hash === "#contact" && serviceOptions.has(requested)) {
       serviceField.value = serviceOptions.get(requested);
       const message = quoteForm.elements.namedItem("message");
-      if (new URLSearchParams(location.search).get("pilot") === "1" && !message.value) {
+      const area = Number(new URLSearchParams(location.search).get("area"));
+      if (requested === "scan" && Number.isSafeInteger(area) && area >= 500 && area <= 999999999) {
+        const specs = quoteForm.elements.namedItem("specs");
+        if (!specs.value) specs.value = area + " m² · ";
+      }
+      if (["scan","hbim","revit"].includes(requested) && new URLSearchParams(location.search).get("pilot") === "1" && !message.value) {
         const scope = { scan: "one room", hbim: "one historic opening", revit: "one marked-up sheet" };
         message.placeholder = "Pilot for " + scope[requested] + " — describe the area, survey coverage or markups here.";
         const pilot = document.createElement("input");

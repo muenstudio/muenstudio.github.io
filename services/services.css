@@ -1019,3 +1019,23 @@ body.dark-mode #contact-view {
 .pilot li {margin:6px 0}
 .pilot li a {text-decoration:underline;text-underline-offset:3px;color:inherit}
 .pilot .sheet-actions {flex-wrap:wrap}
+
+.rates{margin:28px 0 42px;border-top:2px solid currentColor}
+.rates h2{margin:20px 0;font-size:clamp(22px,3vw,34px);letter-spacing:-.04em}
+.rates a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 0;color:inherit;text-decoration:none;border-top:1px solid var(--sheet-rule);font-size:clamp(14px,1.3vw,18px)}
+.rates strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rates a:hover span,.rates a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+.rates p{margin:14px 0;color:var(--text-secondary);font-size:14px;line-height:1.55}
+.pilot .sheet-kicker{font-size:16px;letter-spacing:.04em}
+.pilot .sheet-btn{white-space:normal;overflow-wrap:anywhere}
+
+.area-fee{border-top:2px solid currentColor;padding:22px 0;margin:20px 0 42px;max-width:100%}
+.area-fee h2{font-size:clamp(22px,3vw,34px);line-height:1.13;letter-spacing:-.04em}
+.area-fee p,.area-fee label{display:block;font-size:15px;line-height:1.55;margin:14px 0;max-width:78ch}
+.area-fee table{width:100%;font-size:clamp(12px,1.3vw,16px);border-collapse:collapse;font-variant-numeric:tabular-nums}
+.area-fee th,.area-fee td{border-bottom:1px solid #8886;padding:12px 0 12px 5px;text-align:right}
+.area-fee th:first-child{text-align:left;padding-left:0}
+.area-fee tr:last-child td{font-weight:700}
+.area-fee input{width:100%;max-width:300px;background:transparent;color:inherit;padding:12px;font:inherit;border:1px solid currentColor}
+.area-fee output{display:block;font-weight:600;letter-spacing:-.025em;font-size:clamp(18px,2.4vw,27px);overflow-wrap:anywhere}
+.area-fee .sheet-btn{white-space:normal}

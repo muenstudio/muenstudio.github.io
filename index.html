@@ -64,10 +64,10 @@
   <title>MUEN Studio | BIM &amp; Architectural Restoration</title>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=43">
-  <link rel="stylesheet" href="services/services.css?v=21">
+  <link rel="stylesheet" href="services/services.css?v=24">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JE53G6HM71"></script>
-<script defer src="/services/events.js"></script>
+<script defer src="/services/events.js?v=2"></script>
 </head>
 <body>
 
@@ -199,6 +199,32 @@
           </div>
         </header>
 
+        <section class="rates" id="rates">
+          <h2><span data-i18n="rates.0">Starting prices</span></h2>
+          <a href="scan-to-bim/#pilot"><span data-i18n="rates.1">One room from a registered cloud</span><strong>€120 ↗</strong></a>
+<a href="hbim-heritage-bim/#pilot"><span data-i18n="rates.2">One historic door or window</span><strong>€150 ↗</strong></a>
+<a href="revit-bim-support/#pilot"><span data-i18n="rates.3">One marked-up Revit sheet</span><strong>€100 ↗</strong></a>
+<a href="?service=family#contact"><span data-i18n="rates.4">One simple Revit family</span><strong>€75 ↗</strong></a>
+<a href="?service=cadmodel#contact"><span data-i18n="rates.5">Small CAD or PDF to Revit model</span><strong>€180 ↗</strong></a>
+<a href="?service=facade#contact"><span data-i18n="rates.6">One façade drawing from survey data</span><strong>€180 ↗</strong></a>
+<a href="?service=training#contact"><span data-i18n="rates.7">Revit + AI · one hour</span><strong>€60 ↗</strong></a>
+          <p><span data-i18n="rates.8">Fees in EUR. Send a sample for a fixed quote and delivery date before work begins.</span></p>
+        </section>
+        <section class="area-fee" id="area-fee">
+<h2><span data-i18n="area.0">Large models · starting rates</span></h2><p><span data-i18n="area.1">Simple, repetitive architectural shells from coordinated CAD or clean registered scans. Count the gross area of each modelled floor once. Detailed interiors, MEP, irregular heritage geometry, survey repair and drawings are quoted separately.</span></p>
+<table><thead><tr><th><span data-i18n="area.2">Floor area</span></th><th><span data-i18n="area.3">From / m²</span></th><th><span data-i18n="area.4">From, total</span></th></tr></thead>
+<tbody><tr data-area="500" data-cents="120"><th scope="row">500 m²</th><td>€1.20</td><td>€600</td></tr>
+<tr data-area="2000" data-cents="90"><th scope="row">2 000 m²</th><td>€0.90</td><td>€1 800</td></tr>
+<tr data-area="5000" data-cents="70"><th scope="row">5 000 m²</th><td>€0.70</td><td>€3 500</td></tr>
+<tr data-area="10000" data-cents="55"><th scope="row">10 000 m²</th><td>€0.55</td><td>€5 500</td></tr>
+<tr data-area="25000" data-cents="40"><th scope="row">25 000 m²</th><td>€0.40</td><td>€10 000</td></tr>
+<tr data-area="50000" data-cents="30"><th scope="row">50 000 m²</th><td>€0.30</td><td>€15 000</td></tr></tbody></table>
+<label for="area-input"><span data-i18n="area.5">Enter total floor area in m² (500 minimum)</span></label>
+<input id="area-input" type="number" step="1" min="500" max="999999999" value="50000" required>
+<p><span data-i18n="area.6">Indicative starting fee</span><output for="area-input" aria-live="polite">€15 000 · €0.30/m²</output></p>
+<p><span data-i18n="area.7">Between examples we interpolate the total fee. From 50,000 m² the €0.30 rate applies to the whole area. Final fee and schedule depend on sample review and capacity.</span></p>
+<a class="sheet-btn sheet-btn-primary" href="/?service=scan#contact"><span data-i18n="area.8">Request a project quote →</span></a>
+</section>
         <div class="sheet-metrics">
           <div class="sheet-metric-cell">
             <span class="sheet-metric-val">8+ yrs</span>
@@ -763,7 +789,11 @@
                     <option value="Revit & HBIM Modeling" data-i18n="contact.form.opt.revit">Revit &amp; HBIM Modeling</option>
                     <option value="CAD Drafting & Survey Documentation" data-i18n="contact.form.opt.cad">CAD Drafting &amp; Survey Docs (Rilievi)</option>
                     <option value="Technical Detailing & Studio Overflow" data-i18n="contact.form.opt.detail">Technical Detailing / Studio Overflow</option>
-                    <option value="General Inquiry / Collaboration" data-i18n="contact.form.opt.other">General Inquiry / Collaboration</option>
+                    <option value="Simple Revit family" data-i18n="rates.4">Simple Revit family</option>
+                      <option value="CAD or PDF to Revit" data-i18n="rates.5">CAD or PDF to Revit</option>
+                      <option value="Facade drawing" data-i18n="rates.6">Facade drawing</option>
+                      <option value="Revit and AI training" data-i18n="rates.7">Revit and AI training</option>
+                      <option value="General Inquiry / Collaboration" data-i18n="contact.form.opt.other">General Inquiry / Collaboration</option>
                   </select>
                 </div>
               </div>
@@ -838,7 +868,8 @@
     </footer>
   </main>
 
-  <script src="translations.js?v=1021"></script>
-  <script src="app.js?v=1024"></script>
+  <script src="translations.js?v=1023"></script>
+  <script src="app.js?v=1026"></script>
+<script defer src="/services/area.js"></script>
 </body>
 </html>

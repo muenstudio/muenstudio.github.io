@@ -9,7 +9,7 @@ document.addEventListener('click', event => {
   if (!eventName) return;
   const service = url.searchParams.get('service');
   window.gtag('event', eventName, {
-    service_type: ['scan','hbim','revit'].includes(service) ? service : 'general',
+    service_type: ['scan','hbim','revit','family','cadmodel','facade','training'].includes(service) ? service : 'general',
     entry_path: location.pathname
   });
 }, true);
