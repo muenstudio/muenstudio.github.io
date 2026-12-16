@@ -14,7 +14,11 @@ h2{font-size:clamp(24px,3vw,34px);margin:0}
 .lede{font-size:clamp(18px,2.1vw,25px);max-width:66ch;line-height:1.45}
 figure{margin:36px 0}
 img{display:block;width:100%;height:auto}
-figcaption{font-size:14px;max-width:80ch;margin-top:12px}
+figure>a{display:block;cursor:zoom-in}
+figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;font-size:14px;margin-top:15px}
+figcaption div{flex:1 1 36ch;max-width:78ch}
+figcaption p{margin:4px 0 0;color:#50534f}
+figcaption a{white-space:nowrap}
 section,aside{display:grid;grid-template-columns:1fr 1.65fr;gap:5%;border-top:1px solid #a7aaa6;padding:32px 0}
 section p:first-child,aside p:first-child{margin-top:0}
 .cta{display:inline-block;background:#172522;color:white;padding:13px 20px;text-decoration:none;font-size:15px}

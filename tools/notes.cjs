@@ -5,30 +5,36 @@ const link=(href,label)=>'<a href="'+href+'">'+label+'</a>'
 const pdf=link('/services/kayakoy-drawings.pdf','Download three drawings (PDF)')+' · '+link('/projects/project-12/','Full thesis gallery')
 const sources=link('https://help.autodesk.com/view/RECAP/ENU/?contextId=supported_file_formats','ReCap formats')+' · '+link('https://help.autodesk.com/cloudhelp/2023/ENU/Revit-Model/files/GUID-B89AD692-C705-458F-A638-EE7DD83D694C.htm','Linking a cloud in Revit')
 module.exports=function build(pages){
- for(const [slug,category,title,summary,service,img,sections] of articles){
- const folder='notes/'+slug+'/',url=base+folder,lab=slug==='kayakoy-hbim',src=lab?'projects/project-12/22.webp':'services/media/'+img+'.webp'
+ for(const [slug,category,title,summary,service,plates,sections] of articles){
+ const folder='notes/'+slug+'/',url=base+folder
  const servicePath=service==='hbim'?'hbim-heritage-bim':'scan-to-bim'
- const alt={scan:'Point cloud of Kayaköy Upper Church',heritage:'Kayaköy masonry condition study',revit:'Revit wireframe of the church',assembly:'Architectural study of the church assembly'}[img]
- const image='<img src="/'+src+'" alt="'+alt+'">'
- const figure=lab
-   ? '<a href="/'+src+'" target="_blank" rel="noopener"><img src="/'+src+'" width="6614" height="4677" alt="Kayaköy Upper Church, plate 3.1. From right to left, the survey cloud, traced wireframe, solid Revit model and exploded architectural envelope."></a><figcaption>Plate 3.1 · The modelling strategy · '+link('/'+src,'Open full resolution ↗')+'</figcaption>'
-   : image+'<figcaption>'+alt+' · Kayaköy Upper Church, academic study by Muzaffer Enes Bulgay.</figcaption>'
+ const images=plates.map(([id])=>'projects/project-12/'+id+'.webp')
+ const src=images[0]
+ const figures=plates.map(([,number,caption,description],i)=>{
+   const path='/'+images[i]
+   const label=number?'Plate '+number:'Design visualisation'
+   return `<figure>
+<a href="${path}" target="_blank" rel="noopener"><img src="${path}" width="6614" height="4677" loading="${i?'lazy':'eager'}" alt="Kayaköy Upper Church · ${caption}. ${description}"></a>
+<figcaption><div><strong>${label} · ${caption}</strong><p>${description}</p></div>
+<a href="${path}" target="_blank" rel="noopener" aria-label="Open ${caption} at full resolution">Full resolution ↗</a></figcaption>
+</figure>`
+ })
  const related=articles.filter(x=>x[0]!==slug).map(x=>link('/notes/'+x[0]+'/',x[2]+' ↗')).join('\n')
- const markup=sections.map(([h,p],i)=>'<section><h2>0'+(i+1)+' / '+h+'</h2><div><p>'+p+'</p></div></section>').join('\n')
- const meta=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:title,description:summary,image:base+src,url,author:{'@type':'Person',name:'Muzaffer Enes Bulgay',url:base+'#about'}})
+ const markup=sections.map(([h,p],i)=>'<section><h2>0'+(i+1)+' / '+h+'</h2><div><p>'+p+'</p></div></section>'+(i===1?'\n'+figures[1]:'')).join('\n')
+ const meta=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:title,description:summary,image:images.map(path=>base+path),url,author:{'@type':'Person',name:'Muzaffer Enes Bulgay',url:base+'#about'}})
  fs.mkdirSync(folder,{recursive:true})
  fs.writeFileSync(folder+'index.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | MUEN Studio</title><link rel="canonical" href="${url}"><meta name="description" content="${summary}">
 <meta property="og:site_name" content="MUEN Studio"><meta property="og:title" content="${title}"><meta property="og:image" content="${base+src}"><meta property="og:type" content="article"><meta property="og:url" content="${url}">
-<meta name="robots" content="max-image-preview:large"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/services/notes.css">
+<meta name="robots" content="max-image-preview:large"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/services/notes.css?v=2">
 <script type="application/ld+json">${meta}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JE53G6HM71"></script>
 <script defer src="/services/subpage.js?v=3"></script><script defer src="/services/events.js"></script></head>
 <body><nav><a href="/">muen</a><a href="/#services">Services</a><a href="/?service=${service}#contact">Request a quote ↗</a></nav>
 <main><p class="eyebrow">Field notes &nbsp; / &nbsp; ${category}</p><h1>${title}</h1><p class="lede">${summary}</p>
 <p>Muzaffer Enes Bulgay · MUEN Studio</p>
-<figure>${figure}</figure>
+${figures[0]}
 ${markup}
 <p>${service==='hbim'?pdf:'Autodesk references · '+sources}</p>
 <section><h2>Work with me</h2><div><p>Send a marked-up area, the source format and your target Revit version. I’ll confirm the scope, fee and delivery date before work begins.</p><a class="cta" href="/?service=${service}#contact">Request a pilot quote ↗</a></div></section>

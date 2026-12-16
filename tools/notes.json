@@ -5,7 +5,20 @@
     "From point cloud to Revit",
     "Four stages of modelling Kayaköy Upper Church, from the registered survey to the architectural envelope.",
     "hbim",
-    "scan",
+    [
+      [
+        22,
+        "3.1",
+        "From point cloud to Revit",
+        "The four stages run from the registered cloud on the right to the exploded building envelope on the left."
+      ],
+      [
+        38,
+        null,
+        "Adaptive reuse proposal",
+        "An aerial view of the proposed courtyard and church. The render shows the design intent after modelling."
+      ]
+    ],
     [
       [
         "Data import and alignment",
@@ -31,7 +44,20 @@
     "How to convert E57 point clouds to Revit",
     "A practical handover from a registered E57 survey to editable walls, openings and a checked section in Revit.",
     "scan",
-    "scan",
+    [
+      [
+        17,
+        "2.2",
+        "Dense cloud generation",
+        "Four views of the church show the progression from camera alignment to a textured survey. This example uses photogrammetry."
+      ],
+      [
+        18,
+        "2.3",
+        "Ground plan and triangulation",
+        "The diagonals across the nave give a second way to check the plan beyond a single wall length."
+      ]
+    ],
     [
       [
         "Test a known distance",
@@ -57,7 +83,20 @@
     "Heritage BIM modelling for historic buildings",
     "How to document a leaning wall, a blocked opening and a proposed repair while keeping survey observations and interpretation distinct.",
     "hbim",
-    "heritage",
+    [
+      [
+        29,
+        "4.1",
+        "Material stratigraphy",
+        "The elevation locates masonry samples and connects each observation to a photograph and a material record."
+      ],
+      [
+        26,
+        "3.5",
+        "Mapping decay in three dimensions",
+        "Colour-coded elevations and sections locate the affected surfaces. The legend keeps each observation traceable."
+      ]
+    ],
     [
       [
         "Define the question",
@@ -83,7 +122,20 @@
     "RCP to Revit conversion services",
     "What to send for a fixed-scope Revit pilot, how to review the resulting model and what to agree before a whole-building commission.",
     "scan",
-    "revit",
+    [
+      [
+        24,
+        "3.3",
+        "HBIM modelling stages",
+        "The sequence follows one area through survey interpretation, Revit geometry and element records."
+      ],
+      [
+        23,
+        "3.2",
+        "Geometry and information requirements",
+        "The cutaway and opening studies show which details to agree on before modelling the rest of the building."
+      ]
+    ],
     [
       [
         "Send a complete sample",
@@ -109,7 +161,20 @@
     "How accurate is Scan-to-BIM?",
     "A worked example of signed offsets, missing observations and why a smooth-looking Revit section can hide a poor fit.",
     "scan",
-    "assembly",
+    [
+      [
+        27,
+        "3.6",
+        "Level of reliability",
+        "The church model and wall section show how confidence varies by element. The reliability classification is distinct from the numerical example below."
+      ],
+      [
+        19,
+        "2.4",
+        "Longitudinal survey sections",
+        "Compare the arch profiles and springing lines across successive bays before deciding where to measure an offset."
+      ]
+    ],
     [
       [
         "Separate the checks",
