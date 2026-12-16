@@ -1,21 +1,17 @@
-const assert=require('node:assert/strict')
-const fee=require('../services/area.js')
-const parse=f=>Array.from(require('fs').readFileSync(f,'utf8').matchAll(/data-area="(\d+)" data-cents="(\d+)"/g),m=>[+m[1],+m[2]])
-const rates=parse('index.html')
-assert.deepEqual(rates,parse('scan-to-bim/index.html'))
-assert.equal(rates.length,6)
-for(const [area,cents] of rates) assert.equal(fee(area,rates),area*cents)
-for(const n of [NaN,-1,0,Infinity,1000000000])assert.equal(fee(n,rates),null)
-for(const n of [0.01,1,80,250,499,499.99,500])assert.equal(fee(n,rates),Math.round(120*n))
-for(const file of ['index.html','scan-to-bim/index.html']){
-  const html=require('fs').readFileSync(file,'utf8')
-  assert(html.includes('data-mid-cents="100"'))
-  assert(!html.includes('area.fixed'))
+const assert = require('node:assert/strict')
+const fee = require('../services/area.js')
+for (const file of ['index.html', 'scan-to-bim/index.html']) {
+  const html = require('node:fs').readFileSync(file, 'utf8')
+  const rows = [...html.matchAll(/data-area="(\d+)" data-cents="(\d+)".*?<td>€([\d.]+)\/m²/g)]
+  const rates = rows.map(m => [+m[1], +m[2]])
+  assert.deepEqual(rates, [[0,90],[500,70],[2000,40],[10000,30]])
+  for (const row of rows) assert.equal(+row[3] * 100, +row[2])
+  assert(!html.includes('data-mid-cents') && !html.includes('area.4"'))
+  for (const n of [NaN,-1,0,Infinity,1000000000]) assert.equal(fee(n,rates),null)
+  for (const [area,cents] of [[0.01,1],[124.5,11205],[499.99,44999],[500,35000],
+    [500.01,35001],[1999.99,139999],[2000,80000],[2000.01,80000],
+    [5000,200000],[9999.99,400000],[10000,300000],[10001,300030],[50000,1500000]]) {
+    assert.equal(fee(area,rates),cents, file + ' ' + area)
+  }
 }
-for(const n of [500.01,501,800,1250.5,1999.99])assert.equal(fee(n,rates),Math.round(n*100))
-assert.equal(fee(2000,rates),180000)
-assert.equal(fee(35000,rates),1200000)
-for(let n=2001;n<=51000;n++)assert(fee(n,rates)>fee(n-1,rates))
-assert.equal(fee(50000,rates),1500000)
-assert.equal(fee(70000,rates),2100000)
-console.log('Area fees verified from 0.01 through 51,000 m² and 70,000 m²')
+console.log('Both tables, four rates, boundary values and invalid inputs verified')
