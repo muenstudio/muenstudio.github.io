@@ -212,17 +212,18 @@
         </section>
         <section class="area-fee" id="area-fee">
 <h2><span data-i18n="area.0">Shell modelling · fees</span></h2><p><span data-i18n="area.1">Simple, repetitive architectural shells from coordinated CAD or clean registered scans. Count the gross area of each modelled floor once. Detailed interiors, MEP, irregular heritage geometry, survey repair and drawings are quoted separately.</span></p>
-<table><thead><tr><th><span data-i18n="area.2">Floor area</span></th><th><span data-i18n="area.3">From / m²</span></th><th><span data-i18n="area.4">From, total</span></th></tr></thead>
-<tbody><tr data-area="500" data-cents="120"><th scope="row">≤ 500 m²</th><td data-i18n="area.fixed">Fixed</td><td>€600</td></tr>
-<tr data-area="2000" data-cents="90"><th scope="row">2 000 m²</th><td>€0.90</td><td>€1 800</td></tr>
-<tr data-area="5000" data-cents="70"><th scope="row">5 000 m²</th><td>€0.70</td><td>€3 500</td></tr>
-<tr data-area="10000" data-cents="55"><th scope="row">10 000 m²</th><td>€0.55</td><td>€5 500</td></tr>
-<tr data-area="25000" data-cents="40"><th scope="row">25 000 m²</th><td>€0.40</td><td>€10 000</td></tr>
-<tr data-area="50000" data-cents="30"><th scope="row">50 000 m²</th><td>€0.30</td><td>€15 000</td></tr></tbody></table>
+<table><thead><tr><th><span data-i18n="area.2">Floor area</span></th><th><span data-i18n="area.3">Unit rate</span></th><th><span data-i18n="area.4">Example total</span></th></tr></thead>
+<tbody><tr data-area="500" data-cents="120"><th scope="row">≤ 500 m²</th><td>€1.20/m²</td><td>250 m² × €1.20 = €300</td></tr>
+<tr data-mid-cents="100"><th scope="row">500 &lt; m² &lt; 2 000</th><td>€1.00/m²</td><td>800 m² × €1 = €800</td></tr>
+<tr data-area="2000" data-cents="90"><th scope="row">2 000 m²</th><td>€0.90/m²</td><td>€1 800</td></tr>
+<tr data-area="5000" data-cents="70"><th scope="row">5 000 m²</th><td>€0.70/m²</td><td>€3 500</td></tr>
+<tr data-area="10000" data-cents="55"><th scope="row">10 000 m²</th><td>€0.55/m²</td><td>€5 500</td></tr>
+<tr data-area="25000" data-cents="40"><th scope="row">25 000 m²</th><td>€0.40/m²</td><td>€10 000</td></tr>
+<tr data-area="50000" data-cents="30"><th scope="row">50 000 m²</th><td>€0.30/m²</td><td>€15 000</td></tr></tbody></table>
 <label for="area-input"><span data-i18n="area.5">Enter total floor area in m²</span></label>
-<input id="area-input" type="number" step="any" min="0.01" max="999999999" value="50000" required>
-<p><span data-i18n="area.6">Indicative starting fee</span><output for="area-input" aria-live="polite">€15 000 · €0.30/m²</output></p>
-<p><span data-i18n="area.7">Between examples we interpolate the total fee. From 50,000 m² the €0.30 rate applies to the whole area. Final fee and schedule depend on sample review and capacity.</span></p>
+<input id="area-input" type="number" step="any" min="0.01" max="999999999" value="250" required>
+<p><span data-i18n="area.6">Indicative starting fee</span><output for="area-input" aria-live="polite">€300 · €1.20/m²</output></p>
+<p><span data-i18n="area.7">The rate applies to the whole area. Up to 500 m², multiply by €1.20. Above 500 and below 2,000 m², multiply by €1. From 2,000 m², totals vary linearly between the examples. From 50,000 m², use €0.30/m². Final quotes depend on sample review.</span></p>
 <a class="sheet-btn sheet-btn-primary" href="/?service=scan#contact"><span data-i18n="area.8">Request a project quote →</span></a>
 </section>
         <div class="sheet-metrics">
@@ -868,8 +869,8 @@
     </footer>
   </main>
 
-  <script src="translations.js?v=1024"></script>
+  <script src="translations.js?v=1025"></script>
   <script src="app.js?v=1027"></script>
-<script defer src="/services/area.js?v=2"></script>
+<script defer src="/services/area.js?v=3"></script>
 </body>
 </html>
