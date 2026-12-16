@@ -2,26 +2,26 @@
   [
     "kayakoy-hbim",
     "Kayaköy Upper Church · Academic study",
-    "From point cloud to vault section",
-    "Follow the roof of Kayaköy Upper Church from survey evidence to a Revit wireframe and three architectural drawings.",
+    "From point cloud to Revit",
+    "Four stages of modelling Kayaköy Upper Church, from the registered survey to the architectural envelope.",
     "hbim",
     "scan",
     [
       [
-        "Find the springing",
-        "Start where the vault rises from the nave wall. In the cloud, look for a continuous band of returns on both sides. A gap at the junction may come from an obstructed view. Before drawing through it, check an adjacent slice and the survey photographs."
+        "Data import and alignment",
+        "The registered cloud provides the reference for levels and orientation. Start at the ground floor, then locate the window sills, gallery, vault springing and roof ridge."
       ],
       [
-        "Read the model",
-        "Slide fully left to isolate the wireframe. Follow the line of arches along the nave. A repeated arch is a useful starting shape. The decision to reuse it depends on how its span and springing compare with the next bay."
+        "2D vectorial tracing",
+        "Read the wireframe beside the survey on the right. Trace the edges of openings and wall faces in successive sections. Where erosion breaks a line, compare neighbouring slices before continuing it."
       ],
       [
-        "Read the sheets",
-        "S01 cuts across the nave. A01 follows its length and shows the adaptive reuse proposal. AX02 separates roof, vaults and walls. Material build-ups and proposed interventions are architectural interpretations. The point cloud alone cannot establish what is inside a wall."
+        "3D extrusion",
+        "The solid model below the wireframe brings the traced profiles into three dimensions. At this stage the wall thickness, openings and vault profiles take priority over surface texture."
       ],
       [
-        "Check before issue",
-        "A commissioned survey check would need the registered source, section locations, a tolerance per element and signed offsets at agreed points. These academic drawings illustrate the modelling and design choices. No numerical deviation results are claimed here."
+        "The envelope",
+        "The exploded view on the left separates the walls, arches, vaults and roof. The drawings below show how those elements meet in section. Concealed layers and the adaptive reuse proposal are architectural interpretations."
       ]
     ]
   ],

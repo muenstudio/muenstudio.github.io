@@ -1,6 +1,7 @@
 // Interpolate the total fee, so that more floor area never costs less.
 function areaEstimate(area, rates) {
-  if (!Number.isSafeInteger(area) || area < rates[0][0] || area > 999999999) return null;
+  if (!Number.isFinite(area) || area < 0.01 || area > 999999999) return null;
+  if (area <= rates[0][0]) return rates[0][0] * rates[0][1];
   let previous = rates[0];
   for (const point of rates.slice(1)) {
     if (area <= point[0]) {
@@ -10,7 +11,7 @@ function areaEstimate(area, rates) {
     }
     previous = point;
   }
-  return area * previous[1];
+  return Math.round(area * previous[1]);
 }
 if (typeof module !== 'undefined') module.exports = areaEstimate;
 if (typeof document !== 'undefined') {
@@ -26,7 +27,7 @@ if (typeof document !== 'undefined') {
     const lang = box.closest('[lang]')?.lang || 'en';
     const currency = new Intl.NumberFormat(lang,{style:'currency',currency:'EUR'});
     output.textContent = cents === null ? '—' :
-      currency.format(cents/100) + ' · ≈ ' + currency.format(cents/area/100) + '/m²';
+      currency.format(cents/100) + (area <= rates[0][0] ? '' : ' · ≈ ' + currency.format(cents/area/100) + '/m²');
     cta.href = '/?service=scan' + (cents === null ? '' : '&area='+area) + '#contact';
   }
   input.addEventListener('input',showFee);

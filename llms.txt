@@ -18,7 +18,7 @@
 - **Integrated HBIM for Heritage Conservation: Taksiyarhis Church (Kayaköy)** — 512M+ photogrammetric points, 3 mm grid resolution, LOD 350+ parametric Revit HBIM, 22 custom Shared Parameters, Sapienza Final Grade 110/110.
 
 ## Field notes
-- [From point cloud to vault section](https://muenstudio.github.io/notes/kayakoy-hbim/)
+- [From point cloud to Revit](https://muenstudio.github.io/notes/kayakoy-hbim/)
 - [How to convert E57 point clouds to Revit](https://muenstudio.github.io/notes/e57-to-revit/)
 - [Heritage BIM modelling for historic buildings](https://muenstudio.github.io/notes/heritage-bim-modelling/)
 - [RCP to Revit conversion services](https://muenstudio.github.io/notes/rcp-to-revit/)

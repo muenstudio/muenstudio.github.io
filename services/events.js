@@ -13,12 +13,3 @@ document.addEventListener('click', event => {
     entry_path: location.pathname
   });
 }, true);
-const slider = document.querySelector('#compare');
-if (slider) {
-  const update = () => {
-    document.querySelector('.compare').style.setProperty('--cut', slider.value + '%');
-    slider.setAttribute('aria-valuetext', slider.value + '% point cloud, ' + (100-slider.value) + '% wireframe');
-  };
-  slider.addEventListener('input', update);
-  update();
-}

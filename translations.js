@@ -1,11 +1,12 @@
 window.translations = {
   en: {
-    "area.0": "Large models · starting rates",
+    "area.fixed": "Fixed",
+    "area.0": "Shell modelling · fees",
     "area.1": "Simple, repetitive architectural shells from coordinated CAD or clean registered scans. Count the gross area of each modelled floor once. Detailed interiors, MEP, irregular heritage geometry, survey repair and drawings are quoted separately.",
     "area.2": "Floor area",
     "area.3": "From / m²",
     "area.4": "From, total",
-    "area.5": "Enter total floor area in m² (500 minimum)",
+    "area.5": "Enter total floor area in m²",
     "area.6": "Indicative starting fee",
     "area.7": "Between examples we interpolate the total fee. From 50,000 m² the €0.30 rate applies to the whole area. Final fee and schedule depend on sample review and capacity.",
     "area.8": "Request a project quote →",
@@ -199,12 +200,13 @@ window.translations = {
   },
 
   tr: {
-    "area.0": "Büyük modeller · başlangıç fiyatları",
+    "area.fixed": "Sabit",
+    "area.0": "Kabuk modelleme · ücretler",
     "area.1": "Koordineli CAD veya temiz, hizalanmış taramadan basit ve tekrarlı mimari kabuk modellemesi. Her katın brüt alanı bir kez sayılır. Ayrıntılı iç mekânlar, tesisat, düzensiz tarihî geometri, tarama düzeltmeleri ve paftalar ayrıca fiyatlandırılır.",
     "area.2": "Brüt alan",
     "area.3": "Başlangıç / m²",
     "area.4": "Toplam başlangıç",
-    "area.5": "Toplam brüt alanı gir (en az 500 m²)",
+    "area.5": "Toplam brüt alanı gir",
     "area.6": "Tahmini başlangıç ücreti",
     "area.7": "Ara değerlerde toplam ücret iki örnek arasında doğrusal hesaplanır. 50.000 m² ve üzeri için tüm alana 0,30 €/m² uygulanır. Kesin fiyat ve takvim örnek incelemesine ve müsaitliğe bağlıdır.",
     "area.8": "Proje teklifi al →",
@@ -398,12 +400,13 @@ window.translations = {
   },
 
   de: {
-    "area.0": "Große Modelle · Einstiegspreise",
+    "area.fixed": "Pauschal",
+    "area.0": "Gebäudehülle · Preise",
     "area.1": "Einfache, repetitive Gebäudehüllen aus abgestimmten CAD-Plänen oder bereinigten registrierten Scans. Bruttofläche jedes modellierten Geschosses einmal zählen. Innenausbau, TGA, unregelmäßige historische Bauteile, Scankorrekturen und Pläne separat.",
     "area.2": "Fläche",
     "area.3": "Ab / m²",
     "area.4": "Gesamt ab",
-    "area.5": "Gesamtfläche in m² (mindestens 500)",
+    "area.5": "Gesamtfläche in m²",
     "area.6": "Geschätzter Einstiegspreis",
     "area.7": "Zwischen den Beispielen wird die Gesamtsumme linear interpoliert. Ab 50.000 m² gelten 0,30 €/m² für die gesamte Fläche. Preis und Termin nach Musterprüfung und Verfügbarkeit.",
     "area.8": "Angebot anfragen →",
@@ -597,12 +600,13 @@ window.translations = {
   },
 
   it: {
-    "area.0": "Grandi modelli · tariffe di partenza",
+    "area.fixed": "Fisso",
+    "area.0": "Involucro · tariffe",
     "area.1": "Involucri architettonici semplici e ripetitivi da CAD coordinati o scansioni pulite e registrate. Si somma la superficie lorda di ogni piano modellato. Interni dettagliati, impianti, geometrie storiche irregolari, correzioni e tavole si quotano a parte.",
     "area.2": "Superficie",
     "area.3": "Da / m²",
     "area.4": "Totale da",
-    "area.5": "Superficie lorda totale in m² (minimo 500)",
+    "area.5": "Superficie lorda totale in m²",
     "area.6": "Stima iniziale",
     "area.7": "Tra gli esempi si interpola il totale. Da 50.000 m² si applicano 0,30 €/m² a tutta la superficie. Costo e tempi da confermare dopo verifica del campione e della disponibilità.",
     "area.8": "Richiedi preventivo →",
@@ -796,12 +800,13 @@ window.translations = {
   },
 
   nl: {
-    "area.0": "Grote modellen · vanafprijzen",
+    "area.fixed": "Vast",
+    "area.0": "Gebouwschil · tarieven",
     "area.1": "Eenvoudige, repetitieve gebouwschillen uit afgestemde CAD of schone geregistreerde scans. Tel de bruto-oppervlakte van elke gemodelleerde verdieping één keer. Interieurs, installaties, onregelmatige historische vormen, scancorrecties en tekeningen apart.",
     "area.2": "Oppervlak",
     "area.3": "Vanaf / m²",
     "area.4": "Totaal vanaf",
-    "area.5": "Bruto-oppervlak in m² (minimaal 500)",
+    "area.5": "Bruto-oppervlak in m²",
     "area.6": "Geschatte vanafprijs",
     "area.7": "Tussen voorbeelden interpoleren we het totaalbedrag. Vanaf 50.000 m² geldt € 0,30/m² voor het hele oppervlak. Prijs en planning na beoordeling van een voorbeeld en beschikbaarheid.",
     "area.8": "Offerte aanvragen →",

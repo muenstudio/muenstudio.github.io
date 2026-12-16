@@ -6,11 +6,13 @@ const pdf=link('/services/kayakoy-drawings.pdf','Download three drawings (PDF)')
 const sources=link('https://help.autodesk.com/view/RECAP/ENU/?contextId=supported_file_formats','ReCap formats')+' · '+link('https://help.autodesk.com/cloudhelp/2023/ENU/Revit-Model/files/GUID-B89AD692-C705-458F-A638-EE7DD83D694C.htm','Linking a cloud in Revit')
 module.exports=function build(pages){
  for(const [slug,category,title,summary,service,img,sections] of articles){
- const folder='notes/'+slug+'/',url=base+folder,src='services/media/'+img+'.webp',lab=slug==='kayakoy-hbim'
+ const folder='notes/'+slug+'/',url=base+folder,lab=slug==='kayakoy-hbim',src=lab?'projects/project-12/22.webp':'services/media/'+img+'.webp'
  const servicePath=service==='hbim'?'hbim-heritage-bim':'scan-to-bim'
  const alt={scan:'Point cloud of Kayaköy Upper Church',heritage:'Kayaköy masonry condition study',revit:'Revit wireframe of the church',assembly:'Architectural study of the church assembly'}[img]
  const image='<img src="/'+src+'" alt="'+alt+'">'
- const figure=lab?'<div class="labels"><span>01 / Point cloud</span><span>02 / Revit wireframe</span></div><div class="compare">'+image+'<img src="/services/media/revit.webp" alt="Church wireframe in Revit"></div><input id="compare" type="range" min="0" max="100" value="50" aria-label="Reveal point cloud or Revit model"><figcaption>Drag or use the arrow keys to reveal each view. The camera angles differ. Use this comparison to read the form only. It cannot measure deviation.</figcaption>':image+'<figcaption>'+alt+' · Kayaköy Upper Church, academic study by Muzaffer Enes Bulgay.</figcaption>'
+ const figure=lab
+   ? '<a href="/'+src+'" target="_blank" rel="noopener"><img src="/'+src+'" width="6614" height="4677" alt="Kayaköy Upper Church, plate 3.1. From right to left, the survey cloud, traced wireframe, solid Revit model and exploded architectural envelope."></a><figcaption>Plate 3.1 · The modelling strategy · '+link('/'+src,'Open full resolution ↗')+'</figcaption>'
+   : image+'<figcaption>'+alt+' · Kayaköy Upper Church, academic study by Muzaffer Enes Bulgay.</figcaption>'
  const related=articles.filter(x=>x[0]!==slug).map(x=>link('/notes/'+x[0]+'/',x[2]+' ↗')).join('\n')
  const markup=sections.map(([h,p],i)=>'<section><h2>0'+(i+1)+' / '+h+'</h2><div><p>'+p+'</p></div></section>').join('\n')
  const meta=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:title,description:summary,image:base+src,url,author:{'@type':'Person',name:'Muzaffer Enes Bulgay',url:base+'#about'}})
@@ -26,7 +28,7 @@ module.exports=function build(pages){
 <body><nav><a href="/">muen</a><a href="/#services">Services</a><a href="/?service=${service}#contact">Request a quote ↗</a></nav>
 <main><p class="eyebrow">Field notes &nbsp; / &nbsp; ${category}</p><h1>${title}</h1><p class="lede">${summary}</p>
 <p>Muzaffer Enes Bulgay · MUEN Studio</p>
-${lab?'<p>'+pdf+'</p>':''}<figure>${figure}</figure>
+<figure>${figure}</figure>
 ${markup}
 <p>${service==='hbim'?pdf:'Autodesk references · '+sources}</p>
 <section><h2>Work with me</h2><div><p>Send a marked-up area, the source format and your target Revit version. I’ll confirm the scope, fee and delivery date before work begins.</p><a class="cta" href="/?service=${service}#contact">Request a pilot quote ↗</a></div></section>

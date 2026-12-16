@@ -493,7 +493,7 @@ document.addEventListener("DOMContentLoaded", () => {
       serviceField.value = serviceOptions.get(requested);
       const message = quoteForm.elements.namedItem("message");
       const area = Number(new URLSearchParams(location.search).get("area"));
-      if (requested === "scan" && Number.isSafeInteger(area) && area >= 500 && area <= 999999999) {
+      if (requested === "scan" && Number.isFinite(area) && area >= 0.01 && area <= 999999999) {
         const specs = quoteForm.elements.namedItem("specs");
         if (!specs.value) specs.value = area + " m² · ";
       }

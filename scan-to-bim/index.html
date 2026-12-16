@@ -145,20 +145,20 @@
           <p>One review round on the agreed scope. I confirm a fixed fee and delivery date after checking your sample. A screenshot is enough for the first enquiry.</p>
           <div class="sheet-actions"><a class="sheet-btn sheet-btn-primary" href="/?service=scan&amp;pilot=1#contact">Request a quote · from €120 →</a>
           <a class="sheet-btn" href="/services/kayakoy-drawings.pdf">Sample drawings · PDF ↓</a></div>
-          <ul><li><a href="/notes/kayakoy-hbim/">Kayaköy · Compare survey and model ↗</a></li><li><a href="/notes/e57-to-revit/">How to convert E57 point clouds to Revit ↗</a></li><li><a href="/notes/rcp-to-revit/">RCP to Revit conversion services ↗</a></li><li><a href="/notes/scan-to-bim-accuracy/">How accurate is Scan-to-BIM? ↗</a></li></ul>
+          <ul><li><a href="/notes/kayakoy-hbim/">Kayaköy · Four steps from survey to Revit ↗</a></li><li><a href="/notes/e57-to-revit/">How to convert E57 point clouds to Revit ↗</a></li><li><a href="/notes/rcp-to-revit/">RCP to Revit conversion services ↗</a></li><li><a href="/notes/scan-to-bim-accuracy/">How accurate is Scan-to-BIM? ↗</a></li></ul>
         </section>
 
         <section class="area-fee" id="area-fee">
-<h2><span data-i18n="area.0">Large models · starting rates</span></h2><p><span data-i18n="area.1">Simple, repetitive architectural shells from coordinated CAD or clean registered scans. Count the gross area of each modelled floor once. Detailed interiors, MEP, irregular heritage geometry, survey repair and drawings are quoted separately.</span></p>
+<h2><span data-i18n="area.0">Shell modelling · fees</span></h2><p><span data-i18n="area.1">Simple, repetitive architectural shells from coordinated CAD or clean registered scans. Count the gross area of each modelled floor once. Detailed interiors, MEP, irregular heritage geometry, survey repair and drawings are quoted separately.</span></p>
 <table><thead><tr><th><span data-i18n="area.2">Floor area</span></th><th><span data-i18n="area.3">From / m²</span></th><th><span data-i18n="area.4">From, total</span></th></tr></thead>
-<tbody><tr data-area="500" data-cents="120"><th scope="row">500 m²</th><td>€1.20</td><td>€600</td></tr>
+<tbody><tr data-area="500" data-cents="120"><th scope="row">≤ 500 m²</th><td data-i18n="area.fixed">Fixed</td><td>€600</td></tr>
 <tr data-area="2000" data-cents="90"><th scope="row">2 000 m²</th><td>€0.90</td><td>€1 800</td></tr>
 <tr data-area="5000" data-cents="70"><th scope="row">5 000 m²</th><td>€0.70</td><td>€3 500</td></tr>
 <tr data-area="10000" data-cents="55"><th scope="row">10 000 m²</th><td>€0.55</td><td>€5 500</td></tr>
 <tr data-area="25000" data-cents="40"><th scope="row">25 000 m²</th><td>€0.40</td><td>€10 000</td></tr>
 <tr data-area="50000" data-cents="30"><th scope="row">50 000 m²</th><td>€0.30</td><td>€15 000</td></tr></tbody></table>
-<label for="area-input"><span data-i18n="area.5">Enter total floor area in m² (500 minimum)</span></label>
-<input id="area-input" type="number" step="1" min="500" max="999999999" value="50000" required>
+<label for="area-input"><span data-i18n="area.5">Enter total floor area in m²</span></label>
+<input id="area-input" type="number" step="any" min="0.01" max="999999999" value="50000" required>
 <p><span data-i18n="area.6">Indicative starting fee</span><output for="area-input" aria-live="polite">€15 000 · €0.30/m²</output></p>
 <p><span data-i18n="area.7">Between examples we interpolate the total fee. From 50,000 m² the €0.30 rate applies to the whole area. Final fee and schedule depend on sample review and capacity.</span></p>
 <a class="sheet-btn sheet-btn-primary" href="/?service=scan#contact"><span data-i18n="area.8">Request a project quote →</span></a>
@@ -280,6 +280,6 @@
   </main>
 
   <script src="../services/subpage.js?v=3"></script><script defer src="/services/events.js"></script>
-<script defer src="/services/area.js"></script>
+<script defer src="/services/area.js?v=2"></script>
 </body>
 </html>

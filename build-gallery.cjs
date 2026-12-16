@@ -6,7 +6,7 @@ const save=(path,text)=>fs.writeFileSync(path,text.trim()+'\n')
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const pages=new Map([['',[]],['scan-to-bim/',['services/media/scan.webp','services/media/revit.webp']],['hbim-heritage-bim/',['services/media/heritage.webp','services/media/assembly.webp']],['revit-bim-support/',[]]])
 const titles=['Technology and Science Center','Student Housing & Culinary Hub','Nursing Home','Sports Complex','Social Housing in Bardin','Social Housing in Rome','Villa Complex · Prizma Architecture','Wedding Hall · Nokta Grup Architecture','Ulus İş Hanı · ZKN Project','Viernheim Municipal Building · Alphabet Bau','Hotel Complex · Nokta Grup Architecture','Kayaköy Upper Church Restoration','Restoration of the Aurelian Walls in Rome']
-const sheet={16:'Photogrammetry survey and camera positions',18:'Measured ground plan and triangulation',23:'HBIM wall model and condition records',29:'Historic masonry and material mapping'}
+const sheet={16:'Photogrammetry survey and camera positions',18:'Measured ground plan and triangulation',23:'From point cloud to Revit · Four modelling stages',29:'Historic masonry and material mapping'}
 for (const [j,title] of titles.entries()){
  const i=j+1,slug='project-'+i,path='projects/'+slug+'/'
  require('./'+path+'project-data.js')
@@ -42,7 +42,7 @@ for (const [j,title] of titles.entries()){
 <nav><a href="../../" class="brand">muen</a><a href="../../#services">services</a><a href="../../?service=${i===12||i===13?'hbim':'revit'}#contact">contact</a></nav>
 <main><header><p>Muzaffer Enes Bulgay &nbsp; / &nbsp; ${p.year}</p><h1>${t}</h1>
 <a href="../../#project/${slug}">Open interactive gallery ↗</a></header>
-${i===12?'<p><a href="/notes/kayakoy-hbim/">Compare the point cloud and Revit model · Download three drawings ↗</a></p>':''}
+${i===12?'<p><a href="/notes/kayakoy-hbim/">From point cloud to Revit in four steps · Download three drawings ↗</a></p>':''}
 ${gallery}
 </main><footer><a href="../../">← All projects</a><a href="../project-${i%13+1}/">Next project →</a></footer>
 </body></html>`)
