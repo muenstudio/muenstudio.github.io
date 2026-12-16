@@ -487,6 +487,19 @@ document.addEventListener("DOMContentLoaded", () => {
     ]);
     if (location.hash === "#contact" && serviceOptions.has(requested)) {
       serviceField.value = serviceOptions.get(requested);
+      const message = quoteForm.elements.namedItem("message");
+      if (new URLSearchParams(location.search).get("pilot") === "1" && !message.value) {
+        const scope = { scan: "one room", hbim: "one historic opening", revit: "one marked-up sheet" };
+        message.placeholder = "Pilot for " + scope[requested] + " — describe the area, survey coverage or markups here.";
+        const pilot = document.createElement("input");
+        pilot.type = "hidden";
+        pilot.name = "pilot_scope";
+        pilot.value = scope[requested];
+        quoteForm.append(pilot);
+        serviceField.addEventListener("change", () => {
+          pilot.disabled = serviceField.value !== serviceOptions.get(requested);
+        });
+      }
     }
 
     let isSubmittingQuote = false;

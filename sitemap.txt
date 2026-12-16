@@ -15,3 +15,8 @@ https://muenstudio.github.io/projects/project-10/
 https://muenstudio.github.io/projects/project-11/
 https://muenstudio.github.io/projects/project-12/
 https://muenstudio.github.io/projects/project-13/
+https://muenstudio.github.io/notes/kayakoy-hbim/
+https://muenstudio.github.io/notes/e57-to-revit/
+https://muenstudio.github.io/notes/heritage-bim-modelling/
+https://muenstudio.github.io/notes/rcp-to-revit/
+https://muenstudio.github.io/notes/scan-to-bim-accuracy/

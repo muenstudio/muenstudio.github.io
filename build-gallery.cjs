@@ -37,11 +37,12 @@ for (const [j,title] of titles.entries()){
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'ImageGallery',name:title,url,creator:{'@type':'Person',name:'Muzaffer Enes Bulgay'},image:images.map(n=>url+n)})}</script>
 <link rel="stylesheet" href="../gallery.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JE53G6HM71"></script>
-<script defer src="../../services/subpage.js?v=2"></script></head>
+<script defer src="../../services/subpage.js?v=3"></script><script defer src="../../services/events.js"></script></head>
 <body${i===12?' class="heritage"':''}>
-<nav><a href="../../" class="brand">muen</a><a href="../../#services">services</a><a href="../../#contact">contact</a></nav>
+<nav><a href="../../" class="brand">muen</a><a href="../../#services">services</a><a href="../../?service=${i===12||i===13?'hbim':'revit'}#contact">contact</a></nav>
 <main><header><p>Muzaffer Enes Bulgay &nbsp; / &nbsp; ${p.year}</p><h1>${t}</h1>
 <a href="../../#project/${slug}">Open interactive gallery ↗</a></header>
+${i===12?'<p><a href="/notes/kayakoy-hbim/">Compare the point cloud and Revit model · Download three drawings ↗</a></p>':''}
 ${gallery}
 </main><footer><a href="../../">← All projects</a><a href="../project-${i%13+1}/">Next project →</a></footer>
 </body></html>`)
@@ -51,6 +52,7 @@ const map=(list)=>head+'<urlset xmlns="'+ns+'" xmlns:image="http://www.google.co
  for(const file of imgs)assert(fs.existsSync(file),file)
  return '  <url>\n    <loc>'+base+path+'</loc>\n'+imgs.map(file=>'    <image:image><image:loc>'+base+file+'</image:loc></image:image>\n').join('')+'  </url>'
 }).join('\n')+'\n</urlset>'
+require('./tools/notes.cjs')(pages)
 save('sitemap.xml',map([...pages]))
 save('sitemap.txt',[...pages.keys()].map(x=>base+x).join('\n'))
 console.log(pages.size,'pages',Array.from(pages.values()).flat().length,'images')

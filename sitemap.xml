@@ -226,4 +226,19 @@
     <image:image><image:loc>https://muenstudio.github.io/projects/project-13/12.webp</image:loc></image:image>
     <image:image><image:loc>https://muenstudio.github.io/projects/project-13/13.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/kayakoy-hbim/</loc>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/e57-to-revit/</loc>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/heritage-bim-modelling/</loc>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/rcp-to-revit/</loc>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/scan-to-bim-accuracy/</loc>
+  </url>
 </urlset>

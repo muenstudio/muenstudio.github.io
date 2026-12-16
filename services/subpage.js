@@ -43,12 +43,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
-
-document.addEventListener("click", (event) => {
-  const link = event.target.closest("a[href]");
-  if (!link || location.hostname !== "muenstudio.github.io" || link.hash !== "#contact") return;
-  const service = new URL(link.href).searchParams.get("service");
-  if (["scan", "hbim", "revit"].includes(service)) {
-    gtag("event", "service_inquiry_click", { service_type: service });
-  }
-});
