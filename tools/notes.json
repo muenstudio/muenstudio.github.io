@@ -42,7 +42,7 @@
     "e57-to-revit",
     "Survey handover",
     "How to convert E57 point clouds to Revit",
-    "A practical handover from a registered E57 survey to editable walls, openings and a checked section in Revit.",
+    "Prepare E57, LAS or LAZ survey data for Revit, check scale in ReCap and verify the first room against the registered point cloud.",
     "scan",
     [
       [
@@ -62,6 +62,10 @@
       [
         "Test a known distance",
         "Ask the surveyor for the units, registration status, coordinate system and two identifiable points with a known separation. Check that distance in the imported cloud before modelling. A doorway that looks plausible on screen is a poor scale check."
+      ],
+      [
+        "What if the survey arrives as LAS or LAZ?",
+        "The <a href=\"https://help.autodesk.com/view/RECAP/ENU/?contextId=supported_file_formats\">Autodesk ReCap import list</a> includes E57 and LAS. If you receive LAZ, ask the surveyor for LAS or decompress a copy with a compatible point cloud tool before import. Renaming the extension will not unpack the data. Check the point count, units, coordinate reference and a known elevation against the source before indexing. A terrain survey may cover a roof very well and have no observations inside the building. Confirm coverage before promising floor plans."
       ],
       [
         "Prepare the link",
@@ -191,6 +195,396 @@
       [
         "Report the exception",
         "Record the element ID, section, height, reference face, offset and decision. Recheck the outlier against neighbouring slices. A local stone projection and an entire leaning wall call for different modelling choices. Agree any simplification with the person using the drawing."
+      ]
+    ]
+  ],
+  [
+    "masonry-condition-mapping",
+    "Aurelian Walls · Rome",
+    "How to map masonry condition on a historic wall",
+    "A practical way to link photographs, measured elevations and field observations without losing the position of a single repair.",
+    "hbim",
+    [
+      [
+        "projects/project-13/4.webp",
+        null,
+        "Photographic elevation and corresponding measured drawing",
+        "Use the same end points on the photograph and the line drawing. A change of scale between the two can move a defect into the next bay."
+      ],
+      [
+        "projects/project-13/11.webp",
+        null,
+        "Condition mapping around the opening",
+        "The opening makes a useful reference for locating observations. Keep the photograph available alongside the coloured drawing."
+      ]
+    ],
+    [
+      [
+        "Choose a repeatable address",
+        "A long stretch of brickwork looks surprisingly uniform when the survey photographs come back. In Rome, the returns and openings in the Aurelian Walls give each stretch a recognisable start and end. Give the stretch a code, mark the viewing direction on a plan and put the same code on the elevation. Someone returning next year should be able to stand in the same place."
+      ],
+      [
+        "Separate what you see from its cause",
+        "Imagine a pale band below a blocked opening. Record its visible edge, colour and height above the survey datum. Calling it rising damp at this stage turns an interpretation into a field observation. Leave a separate field for a proposed cause, the person who made that assessment and any supporting investigation."
+      ],
+      [
+        "Keep the source within reach",
+        "A sample entry might read W04 / east face / 017, loss of joint mortar, photograph W04-32, extent partly obscured by vegetation. Draw a broken boundary where the area disappears from view. Retain the original photograph even if you have prepared an orthophoto. A close oblique shot may show the depth of a joint more clearly."
+      ],
+      [
+        "Test the map in reverse",
+        "Give a colleague the elevation and ask them to find the original close-up. Then hand them a different photograph and ask where it belongs. A missing orientation, duplicate code or ambiguous edge usually turns up in this exercise. Send the photo register, legend and dated elevation together."
+      ]
+    ]
+  ],
+  [
+    "cad-to-revit-floor-plans",
+    "Drawing conversion",
+    "CAD to Revit conversion from existing floor plans",
+    "Two DWG plans can agree at the entrance and drift apart at the stairs. Here is how to resolve the mismatch before building a multi-storey model.",
+    "revit",
+    [
+      [
+        "projects/project-2/plan1.webp",
+        null,
+        "Site access and rooms around the central path",
+        "The separate wings make a single check at the entrance inadequate. Choose a second reference towards the far end of each wing."
+      ],
+      [
+        "projects/project-2/plan3.webp",
+        null,
+        "Room clusters around the landscaped centre",
+        "Trace a route between levels at a stair or core before repeating room layouts."
+      ]
+    ],
+    [
+      [
+        "Start with one reliable distance",
+        "Ask which DWG revision governs and whether it records a survey or a proposal. Measure a long dimension with identifiable endpoints and check it against the stated units. A dimension label may have been typed over. If the geometry and annotation disagree, record both values before scaling anything."
+      ],
+      [
+        "Find a second anchor",
+        "Take a plan where the lift core aligns but the opposite façade is 180 mm out. Compare distances from the core to two corners. A discrepancy that grows with distance suggests checking scale and rotation first. A local jump at one wall calls for a closer look at that wall and its revision history."
+      ],
+      [
+        "Build a vertical slice",
+        "Model the core, one adjoining room and the envelope through all storeys. Cut through the stair and compare the landings with the available section. If the source only includes floor plans, keep assumed heights in a short list for review. A window drawn in plan gives you a width but rarely a reliable sill height."
+      ],
+      [
+        "Agree the first delivery",
+        "For a useful trial, exchange a DWG, one vertical reference and the intended Revit version. Review the sample in plan and section with the source visible. Decide which objects should be editable, how rooms are named and whether existing annotations should be rebuilt before extending the work to every floor."
+      ]
+    ]
+  ],
+  [
+    "revit-window-families",
+    "Revit components",
+    "When should two windows share a Revit family?",
+    "A façade can repeat the same opening dozens of times while the frame, reveal and sill change. A short test for deciding what belongs in one family.",
+    "revit",
+    [
+      [
+        "projects/project-9/11.webp",
+        null,
+        "Tower and horizontal frontage elevation",
+        "Read the repeated bays across the long frontage before deciding how many types to create."
+      ],
+      [
+        "projects/project-9/render1.webp",
+        null,
+        "Street corner at night with traffic and illuminated shops",
+        "The street view helps distinguish the glazed shopfront from the repetitive upper floors. Use measured drawings for dimensions."
+      ]
+    ],
+    [
+      [
+        "Name the dimension first",
+        "A window schedule that says 1200 wide leaves room for three readings. It could describe the masonry opening, the outside of the frame or the clear glass. Draw these three lines on one section and agree which one the schedule reports. This decision affects every type that follows."
+      ],
+      [
+        "Compare how the parts move",
+        "Take two rectangular windows with different widths but the same jamb and sill arrangement. Test them as two types in one family. Now compare an upper window with the ground-floor shopfront at Ulus İş Hanı. If a change requires a different support, frame layout and cutting behaviour, a separate family will often be easier to review."
+      ],
+      [
+        "Test the exceptions",
+        "Place the narrowest and widest examples in a short sample wall. Change wall thickness, reverse the orientation and cut a section through the sill. Look for an inverted reveal, a frame left outside the wall or a symbolic line that still shows the old width. Check the printed plan at the scale the client will use."
+      ],
+      [
+        "Return a usable sample",
+        "Supply a small test project with the types placed, their dimensions visible and a schedule beside them. Explain which value controls the opening and which values are measured outputs. For historic work, attach the opening reference so the next surveyor can find the exception that generated a new type."
+      ]
+    ]
+  ],
+  [
+    "photogrammetry-wall-survey",
+    "Photographic survey",
+    "Photogrammetry for a measured wall elevation",
+    "How to plan coverage around a deep reveal, identify gaps and check an orthophoto before tracing masonry.",
+    "hbim",
+    [
+      [
+        "projects/project-13/2.webp",
+        null,
+        "Street photograph of weathered brick masonry",
+        "The street view establishes context. A recessed surface can disappear behind the edge of a projection."
+      ],
+      [
+        "projects/project-13/8.webp",
+        null,
+        "Photographic record of a breach and surrounding fabric",
+        "Review the boundary of the opening at full resolution before interpreting a gap as missing masonry."
+      ]
+    ],
+    [
+      [
+        "Walk the elevation on paper",
+        "Start with a sketch in plan. Mark each projection, return and opening. From a single frontal line of photographs, the sides of deep recesses can stay hidden. Mark viewpoints that see the return from either side and note any parts that cannot be observed from an accessible position."
+      ],
+      [
+        "Connect the detail to the whole",
+        "A tight group of photographs may show every joint around an opening yet contain nothing that identifies its position along the wall. Include intermediate views with features shared by the close-ups and the wider elevation. Keep the original file names in a register that also records the wall segment and viewing direction."
+      ],
+      [
+        "Reserve a check",
+        "Decide how scale and orientation will be established with the survey team. Keep an independently measured distance out of the adjustment and check it in the resulting elevation. Repeat at a different height or end where evidence permits. Report where checks were possible and where the result remains uncertain."
+      ],
+      [
+        "Read the projection critically",
+        "An orthophoto flattens the subject onto a chosen plane. At a thick return, a single pixel may conceal a considerable change in depth. Add a section or a separate view of the return. When the source is missing, hatch the gap and request another view before drawing a continuous edge."
+      ]
+    ]
+  ],
+  [
+    "scan-to-bim-quote",
+    "Scope and fees",
+    "What does Scan-to-BIM cost per square metre?",
+    "Work through a 1,200 m² example and see how a simple envelope, internal details and drawing requirements change the scope.",
+    "scan",
+    [
+      [
+        "projects/project-4/render1.webp",
+        null,
+        "Aerial view of the central sports field",
+        "The sports complex illustrates a scope question. Which buildings are included and which outdoor areas are only context?"
+      ],
+      [
+        "projects/project-4/plan0.webp",
+        null,
+        "Site plan and programme diagrams",
+        "A marked plan can identify the building footprint and excluded areas more precisely than a project title."
+      ]
+    ],
+    [
+      [
+        "Mark the boundary",
+        "Start with the floors you want modelled. A site with an outdoor court, a covered walkway and two enclosed blocks has several plausible area figures. Mark the included areas on each storey and agree how to treat open structures. For MUEN’s shell estimate, count the gross area of each included floor once."
+      ],
+      [
+        "Run a small example",
+        "Assume two straightforward floors of 600 m² each with clean registered scans. At the studio’s indicative rate of €0.70/m² for this band, 1,200 × €0.70 gives €840 for the agreed basic shell. This is an illustrative calculation. The <a href=\"/scan-to-bim/\">current fee table and calculator</a> apply a single rate to the total modelled area."
+      ],
+      [
+        "Price the extra work separately",
+        "A changing room with many partitions, a bespoke stair or a curved historic roof can take longer than a much larger open hall. List interiors, services, irregular details and drawing sheets separately. If scans need registration or repair, agree who handles that work before confirming the modelling fee."
+      ],
+      [
+        "Compare like with like",
+        "Ask each supplier to return the same five items. Included floors, model elements, drawing outputs, review rounds and exclusions. A useful first review might be one corner spanning two levels. It lets you check the vertical alignment and openings before committing the rest of the building."
+      ]
+    ]
+  ],
+  [
+    "revit-model-handover",
+    "BIM coordination",
+    "A Revit model handover checklist for architects",
+    "A receiving team should be able to open the model, locate the site, inspect a section and reproduce a sheet without calling the author.",
+    "revit",
+    [
+      [
+        "projects/project-8/plan2.webp",
+        null,
+        "Seating layout around the main hall",
+        "Choose a plan where room boundaries and circulation are easy to recognise after reopening the model."
+      ],
+      [
+        "projects/project-8/section1.webp",
+        null,
+        "Section through stairs and stacked floors",
+        "Use a section crossing several levels to spot missing references or changes in visibility."
+      ]
+    ],
+    [
+      [
+        "Open a clean copy",
+        "Start in a separate delivery folder using the agreed Revit release and the recipient’s intended workflow. Record any missing links, fonts and external resources. If the model depends on a file that only exists on your workstation, the receiving team will have to reconstruct that dependency."
+      ],
+      [
+        "Give the model a starting point",
+        "Include a named overview view and a short note explaining project north, the level datum and one known reference location. For a survey model, specify which linked cloud or drawing was used and how to recognise the correct revision. A screenshot of the expected overlay can settle a placement question quickly."
+      ],
+      [
+        "Reproduce one sheet",
+        "Open a plan, follow a section marker and export the associated sheet. Compare the new PDF with the issue copy at print scale. Look for different crops, missing linked geometry, shifted text and changed line weights. Try this on a dense sheet where errors are likely to show."
+      ],
+      [
+        "Write a five-line delivery note",
+        "Record the issue date and model version, the files included, the reference system, unresolved assumptions and the person responsible for the next update. If a linked survey is excluded because of its size or sharing permissions, tell the recipient how to obtain it. Keep this note beside the delivered model."
+      ]
+    ]
+  ],
+  [
+    "architectural-sections",
+    "Architectural drawings",
+    "Where to cut an architectural section",
+    "A section through the centre can miss the most important relationship in a building. Three ways to choose a more useful cut.",
+    "revit",
+    [
+      [
+        "projects/project-1/render1.webp",
+        null,
+        "Aerial view of the white roof and circular openings",
+        "The roof openings are easy to read from above. The depth of the covered approach needs a vertical view."
+      ],
+      [
+        "projects/project-1/sections.webp",
+        null,
+        "Long sections through the stacked floors",
+        "Compare the length and position of the cuts. Each one can answer a different question about levels and roof edges."
+      ]
+    ],
+    [
+      [
+        "Follow a person through the entrance",
+        "Trace a route from the street into the first shared room. Circle the point where the pavement changes level, the canopy begins or a threshold becomes important. Place the cut through that transition. Include enough of the outside ground for a reader to understand the approach."
+      ],
+      [
+        "Cut the difficult junction",
+        "At the science centre, the curved roof and inner courtyard invite a second question. How much cover does someone have at the glazed edge? Draw a short section locally perpendicular to the façade. An oblique slice can exaggerate the apparent depth of a canopy, so show the cut line clearly on plan."
+      ],
+      [
+        "Use a second cut to test repetition",
+        "A section through the tallest space may give a misleading impression of a whole wing. Place a parallel cut through a quieter bay. Keep the datum and scale consistent so a reviewer can compare headroom, structure and the relationship between the upper floor and the roof."
+      ],
+      [
+        "Check the printed pair",
+        "Put the key plan beside both sections. Cover the titles and ask a colleague to identify the cut locations and directions. If they cannot, add a recognisable reference such as a stair, an opening or a grid crossing. This is often more useful than adding another dimension string."
+      ]
+    ]
+  ],
+  [
+    "housing-daylight-render-review",
+    "Visualisation",
+    "How to review daylight in architectural renders",
+    "A courtyard can look bright in a rendering and still leave a room in deep shade. Use paired views to decide what to investigate next.",
+    "revit",
+    [
+      [
+        "projects/project-5/render2.webp",
+        null,
+        "Planted path beside the patterned screen wall",
+        "The courtyard view shows the walk, planting and screen in direct light."
+      ],
+      [
+        "projects/project-5/render4.webp",
+        null,
+        "Courtyard seen through full-height glazing",
+        "An interior viewpoint brings the window frame, shaded ceiling and bright courtyard into the same image."
+      ]
+    ],
+    [
+      [
+        "Start at the back of the room",
+        "For a housing review I want one image from the shared garden and one from inside a room that faces it. The exterior explains what stands in front of the glazing. The interior reveals how much of the sky is visible from a likely seat or work surface."
+      ],
+      [
+        "Lock the comparison",
+        "To compare two options, hold camera position, lens, exposure, sky, sun position and material settings constant. Change just the screen depth or balcony projection. Automatic exposure can make a darker option look equally bright, especially when the window occupies a large part of the frame."
+      ],
+      [
+        "Read the edge of the opening",
+        "Trace the view past the head, jamb and outer screen. A tree may cover most of the sky in summer. A deep reveal may restrict a seated view more than a standing one. Add a short section with both eye positions so the design team can see which obstruction controls the view."
+      ],
+      [
+        "Know when to measure",
+        "Use the render to frame a question, such as whether the rear desk receives useful daylight in winter. For a numerical answer, agree the assessment method, location, glazing properties and occupancy assumptions with the project team. Keep those results separate from the presentation images."
+      ]
+    ]
+  ],
+  [
+    "revit-area-schedule-audit",
+    "Revit quality control",
+    "Why Revit room areas differ from a floor area schedule",
+    "Reconcile an area discrepancy with a marked plan, an exported schedule and a small set of checks before changing boundaries.",
+    "revit",
+    [
+      [
+        "projects/project-3/plan1.webp",
+        null,
+        "Rooms and circulation in the branching plan",
+        "The wings and connecting spaces give a natural way to break a large floor into smaller checks."
+      ],
+      [
+        "projects/project-3/plan2.webp",
+        null,
+        "Upper floor layout of the connected wings",
+        "Compare the equivalent zones on the next level. Repeated room names can conceal different boundaries."
+      ]
+    ],
+    [
+      [
+        "Define both totals",
+        "A room schedule and a gross floor outline may measure different things. Ask which faces define the outer boundary and how shafts, circulation, uncovered spaces and internal walls are counted. Write a one-sentence definition above each total before trying to make them agree."
+      ],
+      [
+        "Make a reconciliation table",
+        "Suppose the perimeter area is 640 m² and the selected room schedule totals 571 m². The difference is 69 m². In an illustrative check, 38 m² belongs to walls and shafts and 24 m² to circulation excluded by a filter. That leaves 7 m² to locate. Keep each adjustment on a separate line with a plan reference."
+      ],
+      [
+        "Find the missing space",
+        "Group rows by level and wing. Check schedule filters, phase and room status. Look for an enclosed lobby without a room, a duplicated entry or an unexpected separation line. Compare the coloured plan with the rows for one wing at a time. Preserve the original export so the effect of a correction can be traced."
+      ],
+      [
+        "Report what remains",
+        "Recalculate using unrounded values, then round the final total to the requested precision. If a residual remains, identify the affected zone and the decision needed. A list of unresolved boundaries gives the reviewer a clear task and avoids quietly changing the measurement convention."
+      ]
+    ]
+  ],
+  [
+    "ai-revit-drawing-review",
+    "AI and architecture",
+    "A small AI test for a Revit drawing review",
+    "Try a read-only comparison of a sheet register and an issue list. A deliberately awkward sheet number makes a useful first test.",
+    "revit",
+    [
+      [
+        "projects/project-6/elevation1.webp",
+        null,
+        "Long elevations showing changes in roof height",
+        "Similar elevations can have very different issue histories. Keep the sheet number visible during review."
+      ],
+      [
+        "projects/project-6/elevation2.webp",
+        null,
+        "Opposite elevations and ground profile",
+        "A second elevation sheet illustrates why an image or a title alone is a poor identifier."
+      ]
+    ],
+    [
+      [
+        "Set up a controlled example",
+        "Create two short tables using invented project data. The Revit export contains A-101, A-102 and A-103. The issue register contains A-101, A-102 and A-103A. Give A-102 a different revision in each table. The expected result is one revision mismatch and two unmatched rows."
+      ],
+      [
+        "Give the assistant a narrow task",
+        "Try this instruction with the two tables. “Compare sheet numbers as exact text. Keep leading zeros and suffixes. Report duplicates before matching. For each discrepancy show both source row numbers and the two original values. Leave missing values blank. Make no changes.” Use only data approved for the tool you are testing."
+      ],
+      [
+        "Check how it fails",
+        "If A-103 and A-103A are silently paired, the review has hidden a potential issue. Add a duplicated A-101 and repeat. Compare the output with a spreadsheet lookup and a duplicate count. For a repeatable exact comparison, keep the deterministic checks and use AI to draft the explanation of exceptions."
+      ],
+      [
+        "Keep changes under review",
+        "With a Revit connector, start with read-only access to the relevant sheet fields. Check every proposed exception against the source sheet and issue record. A human reviewer should decide whether the register, model or both need correction. Save the original export and review log with the next issue."
       ]
     ]
   ]

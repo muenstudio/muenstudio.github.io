@@ -18,8 +18,19 @@
 - **Integrated HBIM for Heritage Conservation: Taksiyarhis Church (Kayaköy)** — 512M+ photogrammetric points, 3 mm grid resolution, LOD 350+ parametric Revit HBIM, 22 custom Shared Parameters, Sapienza Final Grade 110/110.
 
 ## Field notes
+- [Browse all notes](https://muenstudio.github.io/notes/)
 - [From point cloud to Revit](https://muenstudio.github.io/notes/kayakoy-hbim/)
 - [How to convert E57 point clouds to Revit](https://muenstudio.github.io/notes/e57-to-revit/)
 - [Heritage BIM modelling for historic buildings](https://muenstudio.github.io/notes/heritage-bim-modelling/)
 - [RCP to Revit conversion services](https://muenstudio.github.io/notes/rcp-to-revit/)
 - [How accurate is Scan-to-BIM?](https://muenstudio.github.io/notes/scan-to-bim-accuracy/)
+- [How to map masonry condition on a historic wall](https://muenstudio.github.io/notes/masonry-condition-mapping/)
+- [CAD to Revit conversion from existing floor plans](https://muenstudio.github.io/notes/cad-to-revit-floor-plans/)
+- [When should two windows share a Revit family?](https://muenstudio.github.io/notes/revit-window-families/)
+- [Photogrammetry for a measured wall elevation](https://muenstudio.github.io/notes/photogrammetry-wall-survey/)
+- [What does Scan-to-BIM cost per square metre?](https://muenstudio.github.io/notes/scan-to-bim-quote/)
+- [A Revit model handover checklist for architects](https://muenstudio.github.io/notes/revit-model-handover/)
+- [Where to cut an architectural section](https://muenstudio.github.io/notes/architectural-sections/)
+- [How to review daylight in architectural renders](https://muenstudio.github.io/notes/housing-daylight-render-review/)
+- [Why Revit room areas differ from a floor area schedule](https://muenstudio.github.io/notes/revit-area-schedule-audit/)
+- [A small AI test for a Revit drawing review](https://muenstudio.github.io/notes/ai-revit-drawing-review/)

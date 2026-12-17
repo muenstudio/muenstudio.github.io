@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
       
       card.innerHTML = `
         <div class="project-card-image-wrap">
-          <img src="${escapeHtml(imgPath)}" alt="${escapeHtml(translatedTitle.trim())}" class="project-card-image" decoding="async" width="720" height="405" loading="${renderedCount === 1 ? 'eager' : 'lazy'}">
+          <img src="${escapeHtml(imgPath)}" alt="${escapeHtml([translatedTitle.trim(),window.projectCaptions?.[`projects/${slug}/${coverImgFile}`]].filter(Boolean).join(' · '))}" class="project-card-image" decoding="async" width="720" height="405" loading="${renderedCount === 1 ? 'eager' : 'lazy'}">
         </div>
         <div class="project-card-caption">
           ${escapeHtml(project.year)} | ${escapeHtml(translatedTitle.toLowerCase())}
@@ -240,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const picture = document.createElement("picture");
       const img = document.createElement("img");
       img.className = "project-detail-image";
-      img.alt = `${project.title.trim()} · Sheet ${index + 1} — MUEN Studio BIM Architecture`;
+      img.alt = `${project.title.trim()} · ${window.projectCaptions?.[original] || 'Drawing '+(index+1)}`;
       img.loading = index === 0 ? "eager" : "lazy";
       img.decoding = "async";
 
@@ -582,6 +582,7 @@ document.addEventListener("DOMContentLoaded", () => {
         : registry;
       await Promise.all([
         loadScript("projects/preview-sizes.js"),
+        loadScript("projects/captions.js"),
         ...projects.map(id => loadScript(`projects/${id}/project-data.js`)),
       ]);
       if (window.location.hash !== hash) return;

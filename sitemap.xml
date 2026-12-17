@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://muenstudio.github.io/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/scan.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/revit.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/heritage.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/assembly.webp</image:loc></image:image>
     <image:image><image:loc>https://muenstudio.github.io/projects/project-1/previews/cover-thumb.webp</image:loc></image:image>
     <image:image><image:loc>https://muenstudio.github.io/projects/project-2/previews/cover-thumb.webp</image:loc></image:image>
     <image:image><image:loc>https://muenstudio.github.io/projects/project-3/previews/cover-thumb.webp</image:loc></image:image>
@@ -227,18 +231,81 @@
     <image:image><image:loc>https://muenstudio.github.io/projects/project-13/13.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://muenstudio.github.io/notes/</loc>
+  </url>
+  <url>
     <loc>https://muenstudio.github.io/notes/kayakoy-hbim/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/22.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/38.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://muenstudio.github.io/notes/e57-to-revit/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/17.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/18.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://muenstudio.github.io/notes/heritage-bim-modelling/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/29.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/26.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://muenstudio.github.io/notes/rcp-to-revit/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/24.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/23.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://muenstudio.github.io/notes/scan-to-bim-accuracy/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/27.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/19.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/masonry-condition-mapping/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-13/4.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-13/11.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/cad-to-revit-floor-plans/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-2/plan1.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-2/plan3.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/revit-window-families/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-9/11.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-9/render1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/photogrammetry-wall-survey/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-13/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-13/8.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/scan-to-bim-quote/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-4/render1.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-4/plan0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/revit-model-handover/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-8/plan2.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-8/section1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/architectural-sections/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-1/render1.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-1/sections.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/housing-daylight-render-review/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-5/render2.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-5/render4.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/revit-area-schedule-audit/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-3/plan1.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-3/plan2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/ai-revit-drawing-review/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-6/elevation1.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-6/elevation2.webp</image:loc></image:image>
   </url>
 </urlset>

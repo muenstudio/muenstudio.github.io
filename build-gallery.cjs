@@ -5,8 +5,14 @@ const base='https://muenstudio.github.io/'
 const save=(path,text)=>fs.writeFileSync(path,text.trim()+'\n')
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const pages=new Map([['',[]],['scan-to-bim/',['services/media/scan.webp','services/media/revit.webp']],['hbim-heritage-bim/',['services/media/heritage.webp','services/media/assembly.webp']],['revit-bim-support/',[]]])
+pages.get('').push(...pages.get('scan-to-bim/'),...pages.get('hbim-heritage-bim/'))
 const titles=['Technology and Science Center','Student Housing & Culinary Hub','Nursing Home','Sports Complex','Social Housing in Bardin','Social Housing in Rome','Villa Complex · Prizma Architecture','Wedding Hall · Nokta Grup Architecture','Ulus İş Hanı · ZKN Project','Viernheim Municipal Building · Alphabet Bau','Hotel Complex · Nokta Grup Architecture','Kayaköy Upper Church Restoration','Restoration of the Aurelian Walls in Rome']
-const sheet={16:'Photogrammetry survey and camera positions',18:'Measured ground plan and triangulation',23:'From point cloud to Revit · Four modelling stages',29:'Historic masonry and material mapping'}
+const captions=require('./tools/captions.json')
+const articles=require('./tools/notes.json')
+save('projects/captions.js','window.projectCaptions = '+JSON.stringify(captions,null,2))
+const extraSizes=require('./tools/extra-sizes.json')
+const byProject=slug=>articles.filter(a=>a[5].some(([id])=>typeof id==='string'?id.startsWith('projects/'+slug+'/'):slug==='project-12'))
+const projectNotes=slug=>byProject(slug).slice(0,3).map(a=>'<a href="/notes/'+a[0]+'/">'+esc(a[2])+' ↗</a>').join(' · ')
 for (const [j,title] of titles.entries()){
  const i=j+1,slug='project-'+i,path='projects/'+slug+'/'
  require('./'+path+'project-data.js')
@@ -14,11 +20,12 @@ for (const [j,title] of titles.entries()){
  const t=esc(title),url=base+path,hero=url+images[0]
  pages.get('').push(path+'previews/cover-thumb.webp')
  pages.set(path,images.map(file=>path+file))
- const desc=esc(i===12?'A conservation study of Kayaköy Upper Church. Explore the survey, measured drawings, masonry analysis and Heritage BIM model by Muzaffer Enes Bulgay.':title+' · '+p.year+' · '+(images.length===1?'Architectural visualization':images.length+' architectural images')+' from the portfolio of Muzaffer Enes Bulgay.')
+ const desc=esc(i===12?'A conservation study of Kayaköy Upper Church. Explore the survey, measured drawings, masonry analysis and Heritage BIM model by Muzaffer Enes Bulgay.':title+' · '+p.year+' · '+captions[path+images[0]]+'. Explore the project by Muzaffer Enes Bulgay.')
  const gallery=images.map((file,k)=>{
-   const kind=i===12&&sheet[parseInt(file)]||({render:'Architectural rendering',plan:'Floor plan',section:'Section',sections:'Sections',elevations:'Elevations',site:'Site plan',systemsection:'Detail section'})[file.replace(/[0-9]*\.webp$/,'')]||'Project image'
-   const alt=t+' · '+kind+' '+(k+1)
-   const size=window.projectPreviews[slug].sizes[file]
+   const kind=esc(captions[path+file])
+   assert(captions[path+file],path+file)
+   const alt=t+' · '+kind
+   const size=window.projectPreviews[slug].sizes[file] || extraSizes[path+file]
    const small=fs.existsSync(path+'previews/'+file)
    return '<figure id="image-'+(k+1)+'"><a href="'+file+'"><img src="'+file+'" '+(size?'width="'+size[0]+'" height="'+size[1]+'" ':'')+(small&&size&&size[0]>960?'srcset="previews/'+file+' 960w, '+file+' '+size[0]+'w" sizes="(max-width: 1280px) 94vw, 1200px" ':'')+'loading="'+(k?'lazy':'eager')+'" decoding="async" alt="'+alt+'" data-pin-media="'+url+file+'" data-pin-url="'+url+'#image-'+(k+1)+'" data-pin-description="'+alt+' | MUEN Studio"></a><figcaption>'+String(k+1).padStart(2,'0')+' / '+images.length+' &nbsp; '+kind+'</figcaption></figure>'
  }).join('\n')
@@ -34,7 +41,7 @@ for (const [j,title] of titles.entries()){
 <meta property="og:title" content="${t} | MUEN Studio"><meta property="og:type" content="website">
 <meta property="og:url" content="${url}"><meta property="og:image" content="${hero}"><meta property="og:description" content="${desc}">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'ImageGallery',name:title,url,creator:{'@type':'Person',name:'Muzaffer Enes Bulgay'},image:images.map(n=>url+n)})}</script>
+<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'ImageGallery',name:title,url,creator:{'@type':'Person',name:'Muzaffer Enes Bulgay'},image:images.map(n=>({'@type':'ImageObject',contentUrl:url+n,name:captions[path+n],caption:title+' · '+captions[path+n],encodingFormat:'image/webp'}))})}</script>
 <link rel="stylesheet" href="../gallery.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JE53G6HM71"></script>
 <script defer src="../../services/subpage.js?v=3"></script><script defer src="../../services/events.js"></script></head>
@@ -44,6 +51,7 @@ for (const [j,title] of titles.entries()){
 <a href="../../#project/${slug}">Open interactive gallery ↗</a></header>
 ${i===12?'<p><a href="/notes/kayakoy-hbim/">From point cloud to Revit in four steps · Download three drawings ↗</a></p>':''}
 ${gallery}
+<p>${projectNotes(slug)}${byProject(slug).length?' · ':''}<a href="/notes/">All field notes ↗</a></p>
 </main><footer><a href="../../">← All projects</a><a href="../project-${i%13+1}/">Next project →</a></footer>
 </body></html>`)
 }
@@ -52,7 +60,8 @@ const map=(list)=>head+'<urlset xmlns="'+ns+'" xmlns:image="http://www.google.co
  for(const file of imgs)assert(fs.existsSync(file),file)
  return '  <url>\n    <loc>'+base+path+'</loc>\n'+imgs.map(file=>'    <image:image><image:loc>'+base+file+'</image:loc></image:image>\n').join('')+'  </url>'
 }).join('\n')+'\n</urlset>'
-require('./tools/notes.cjs')(pages)
+require('./tools/notes.cjs')(pages,titles)
 save('sitemap.xml',map([...pages]))
+save('sitemap-index.xml',head+'<sitemapindex xmlns="'+ns+'"><sitemap><loc>'+base+'sitemap.xml</loc></sitemap></sitemapindex>')
 save('sitemap.txt',[...pages.keys()].map(x=>base+x).join('\n'))
 console.log(pages.size,'pages',Array.from(pages.values()).flat().length,'images')
