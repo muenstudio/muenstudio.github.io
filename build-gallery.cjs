@@ -62,6 +62,6 @@ const map=(list)=>head+'<urlset xmlns="'+ns+'" xmlns:image="http://www.google.co
 }).join('\n')+'\n</urlset>'
 require('./tools/notes.cjs')(pages,titles)
 save('sitemap.xml',map([...pages]))
-save('sitemap-index.xml',head+'<sitemapindex xmlns="'+ns+'"><sitemap><loc>'+base+'sitemap.xml</loc></sitemap></sitemapindex>')
+require('./tools/maps.cjs')(pages,base,save,map,head,ns)
 save('sitemap.txt',[...pages.keys()].map(x=>base+x).join('\n'))
 console.log(pages.size,'pages',Array.from(pages.values()).flat().length,'images')
