@@ -19,6 +19,7 @@ module.exports=function build(pages,titles){
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${archiveTitle} | MUEN Studio</title><link rel="canonical" href="${base+archive}"><meta name="description" content="${description}">
 <meta property="og:title" content="${archiveTitle}"><meta property="og:url" content="${base+archive}"><meta property="og:image" content="${base}projects/project-13/2.webp"><meta property="og:description" content="${description}">
+<link rel="alternate" type="application/rss+xml" title="MUEN Studio Field Notes" href="/notes/feed.xml">
 <meta name="robots" content="max-image-preview:large"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/services/notes.css?v=2">
 <script type="application/ld+json">${JSON.stringify(collection)}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JE53G6HM71"></script>
@@ -27,6 +28,17 @@ module.exports=function build(pages,titles){
 <main><p class="eyebrow">MUEN Studio / Muzaffer Enes Bulgay</p><h1>Field notes</h1><p class="lede">${description}</p>
 ${intro}</main><footer><a href="/">Portfolio ↗</a><a href="/#services">Services ↗</a></footer></body></html>\n`)
  pages.set(archive,[])
+ const feedItems=[...articles].reverse().map(([id,category,title,summary])=>{
+   const url=base+archive+id+'/'
+   return `<item><title>${escape(title)}</title><link>${url}</link><guid>${url}</guid><category>${escape(category)}</category><description>${escape(summary)}</description></item>`
+ })
+ fs.writeFileSync(archive+'feed.xml',`<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>MUEN Studio Field Notes</title><link>${base+archive}</link>
+<atom:link href="${base+archive}feed.xml" rel="self" type="application/rss+xml"/>
+<description>${escape(description)}</description><language>en</language>
+${feedItems.join('\n')}
+</channel></rss>\n`)
  const list=articles.map(([id,,name])=>'- ['+name+']('+base+archive+id+'/)').join('\n')
  fs.writeFileSync('llms.txt',fs.readFileSync('llms.txt','utf8').split('## Field notes')[0]+'## Field notes\n- [Browse all notes]('+base+archive+')\n'+list+'\n')
 
@@ -55,6 +67,7 @@ ${intro}</main><footer><a href="/">Portfolio ↗</a><a href="/#services">Service
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | MUEN Studio</title><link rel="canonical" href="${url}"><meta name="description" content="${escape(summary)}">
 <meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="${escape(summary)}"><meta property="og:image:alt" content="${escape(plates[0][2])}"><meta property="og:site_name" content="MUEN Studio"><meta property="og:title" content="${title}"><meta property="og:image" content="${base+src}"><meta property="og:type" content="article"><meta property="og:url" content="${url}">
+<link rel="alternate" type="application/rss+xml" title="MUEN Studio Field Notes" href="/notes/feed.xml">
 <meta name="robots" content="max-image-preview:large"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/services/notes.css?v=2">
 <script type="application/ld+json">${meta}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JE53G6HM71"></script>
