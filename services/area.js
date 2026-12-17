@@ -22,6 +22,13 @@ if (typeof document !== 'undefined') {
     const lang = box.closest('[lang]')?.lang || 'en';
     const currency = new Intl.NumberFormat(lang,{style:'currency',currency:'EUR'});
     output.textContent = cents === null ? '—' : currency.format(cents / 100);
+    const working = box.querySelector('#working');
+    if (working) {
+      const current = cents === null ? -1 : rates.findLastIndex(([minimum]) => area >= minimum);
+      box.querySelectorAll('tr[data-area]').forEach((row,i) => row.toggleAttribute('data-current',i===current));
+      working.textContent = current < 0 ? 'Enter a positive area from 0.01 to 999,999,999 m².' :
+        new Intl.NumberFormat(lang,{maximumFractionDigits:8}).format(area)+' m² × '+currency.format(rates[current][1]/100)+'/m²';
+    }
     cta.href = '/?service=scan' + (cents === null ? '' : '&area='+area) + '#contact';
   }
   input.addEventListener('input',showFee);

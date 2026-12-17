@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const fee = require('../services/area.js')
-for (const file of ['index.html', 'scan-to-bim/index.html']) {
+for (const file of ['index.html', 'scan-to-bim/index.html','scan-to-bim-calculator/index.html']) {
   const html = require('node:fs').readFileSync(file, 'utf8')
   const rows = [...html.matchAll(/data-area="(\d+)" data-cents="(\d+)".*?<td>€([\d.]+)\/m²/g)]
   const rates = rows.map(m => [+m[1], +m[2]])
@@ -14,4 +14,4 @@ for (const file of ['index.html', 'scan-to-bim/index.html']) {
     assert.equal(fee(area,rates),cents, file + ' ' + area)
   }
 }
-console.log('Both tables, four rates, boundary values and invalid inputs verified')
+console.log('Three tables, four rates, boundary values and invalid inputs verified')

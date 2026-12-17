@@ -31,3 +31,12 @@ https://muenstudio.github.io/notes/architectural-sections/
 https://muenstudio.github.io/notes/housing-daylight-render-review/
 https://muenstudio.github.io/notes/revit-area-schedule-audit/
 https://muenstudio.github.io/notes/ai-revit-drawing-review/
+https://muenstudio.github.io/notes/las-laz-to-revit/
+https://muenstudio.github.io/it/scan-to-bim/
+https://muenstudio.github.io/de/scan-to-bim/
+https://muenstudio.github.io/it/hbim-heritage-bim/
+https://muenstudio.github.io/de/hbim-heritage-bim/
+https://muenstudio.github.io/it/revit-bim-support/
+https://muenstudio.github.io/de/revit-bim-support/
+https://muenstudio.github.io/scan-to-bim-calculator/
+https://muenstudio.github.io/bim-templates/

@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
 const read=f=>fs.readFileSync(f,'utf8')
 const urls=read('sitemap.txt').trim().split(/\s+/)
-assert.equal(new Set(urls).size,18+require('./notes.json').length)
+assert.equal(new Set(urls).size,20+require('./localised.json').length*2+require('./notes.json').length)
 const seenPlates=new Set()
 for(const url of urls){
  const file=new URL(url).pathname.slice(1)+'index.html', html=read(file)

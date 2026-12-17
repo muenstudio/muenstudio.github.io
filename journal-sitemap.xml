@@ -78,4 +78,9 @@
     <image:image><image:loc>https://muenstudio.github.io/projects/project-6/elevation1.webp</image:loc></image:image>
     <image:image><image:loc>https://muenstudio.github.io/projects/project-6/elevation2.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/las-laz-to-revit/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/16.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/20.webp</image:loc></image:image>
+  </url>
 </urlset>

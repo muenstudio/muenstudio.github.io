@@ -20,9 +20,9 @@
 ## Field notes
 - [Browse all notes](https://muenstudio.github.io/notes/)
 - [From point cloud to Revit](https://muenstudio.github.io/notes/kayakoy-hbim/)
-- [How to convert E57 point clouds to Revit](https://muenstudio.github.io/notes/e57-to-revit/)
+- [E57 to Revit with ReCap and a scale check](https://muenstudio.github.io/notes/e57-to-revit/)
 - [Heritage BIM modelling for historic buildings](https://muenstudio.github.io/notes/heritage-bim-modelling/)
-- [RCP to Revit conversion services](https://muenstudio.github.io/notes/rcp-to-revit/)
+- [RCP and RCS to Revit — how to hand over a point cloud](https://muenstudio.github.io/notes/rcp-to-revit/)
 - [How accurate is Scan-to-BIM?](https://muenstudio.github.io/notes/scan-to-bim-accuracy/)
 - [How to map masonry condition on a historic wall](https://muenstudio.github.io/notes/masonry-condition-mapping/)
 - [CAD to Revit conversion from existing floor plans](https://muenstudio.github.io/notes/cad-to-revit-floor-plans/)
@@ -34,3 +34,4 @@
 - [How to review daylight in architectural renders](https://muenstudio.github.io/notes/housing-daylight-render-review/)
 - [Why Revit room areas differ from a floor area schedule](https://muenstudio.github.io/notes/revit-area-schedule-audit/)
 - [A small AI test for a Revit drawing review](https://muenstudio.github.io/notes/ai-revit-drawing-review/)
+- [LAS and LAZ to Revit with ReCap](https://muenstudio.github.io/notes/las-laz-to-revit/)

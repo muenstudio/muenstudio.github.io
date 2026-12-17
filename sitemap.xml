@@ -308,4 +308,39 @@
     <image:image><image:loc>https://muenstudio.github.io/projects/project-6/elevation1.webp</image:loc></image:image>
     <image:image><image:loc>https://muenstudio.github.io/projects/project-6/elevation2.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://muenstudio.github.io/notes/las-laz-to-revit/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/16.webp</image:loc></image:image>
+    <image:image><image:loc>https://muenstudio.github.io/projects/project-12/20.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/it/scan-to-bim/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/scan.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/de/scan-to-bim/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/scan.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/it/hbim-heritage-bim/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/heritage.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/de/hbim-heritage-bim/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/heritage.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/it/revit-bim-support/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/revit.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/de/revit-bim-support/</loc>
+    <image:image><image:loc>https://muenstudio.github.io/services/media/revit.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/scan-to-bim-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://muenstudio.github.io/bim-templates/</loc>
+  </url>
 </urlset>

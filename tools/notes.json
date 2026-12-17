@@ -41,7 +41,7 @@
   [
     "e57-to-revit",
     "Survey handover",
-    "How to convert E57 point clouds to Revit",
+    "E57 to Revit with ReCap and a scale check",
     "Prepare E57, LAS or LAZ survey data for Revit, check scale in ReCap and verify the first room against the registered point cloud.",
     "scan",
     [
@@ -123,8 +123,8 @@
   [
     "rcp-to-revit",
     "Production brief",
-    "RCP to Revit conversion services",
-    "What to send for a fixed-scope Revit pilot, how to review the resulting model and what to agree before a whole-building commission.",
+    "RCP and RCS to Revit — how to hand over a point cloud",
+    "Diagnose a missing RCS reference, agree the model origin and check a trial section before delivering a Revit model from a registered RCP project.",
     "scan",
     [
       [
@@ -142,8 +142,12 @@
     ],
     [
       [
-        "Send a complete sample",
-        "An RCP can reference multiple indexed scans. Test the folder on another machine and include the linked RCS data needed for the sample. Start with a marked plan or screenshot if the survey is confidential. Agree a secure transfer method before sharing files."
+        "RCP opens on one computer only",
+        "An RCP is a project file that can reference several indexed RCS scans. A single RCS may also be linked individually. If a cloud disappears after transfer, ask for the original folder structure and check that all referenced scans travelled with the RCP. Open a copy in ReCap on a second machine and compare the scan list with the sender’s. See <a href=\"https://help.autodesk.com/view/RVT/2025/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FDifference-between-RCS-and-RCP-links-in-Revit.html\">Autodesk’s RCP and RCS explanation</a>."
+      ],
+      [
+        "Check the origin before moving the link",
+        "Use a plan view and an elevation that include the agreed control points. If the cloud appears empty, check the view range, crop, section box and point cloud visibility. Compare a known elevation and two points in plan before changing placement. A manual move that makes one corner look right can hide a rotation error at the opposite end."
       ],
       [
         "Set the boundary",
@@ -381,7 +385,7 @@
       ],
       [
         "Run a small example",
-        "Assume two straightforward floors of 600 m² each with clean registered scans. At the studio’s indicative rate of €0.70/m² for this band, 1,200 × €0.70 gives €840 for the agreed basic shell. This is an illustrative calculation. The <a href=\"/scan-to-bim/\">current fee table and calculator</a> apply a single rate to the total modelled area."
+        "Assume two straightforward floors of 600 m² each with clean registered scans. At the studio’s indicative rate of €0.70/m² for this band, 1,200 × €0.70 gives €840 for the agreed basic shell. This is an illustrative calculation. The <a href=\"/scan-to-bim-calculator/\">current fee table and calculator</a> apply a single rate to the total modelled area."
       ],
       [
         "Price the extra work separately",
@@ -586,6 +590,24 @@
         "Keep changes under review",
         "With a Revit connector, start with read-only access to the relevant sheet fields. Check every proposed exception against the source sheet and issue record. A human reviewer should decide whether the register, model or both need correction. Save the original export and review log with the next issue."
       ]
+    ]
+  ],
+  [
+    "las-laz-to-revit",
+    "Survey handover",
+    "LAS and LAZ to Revit with ReCap",
+    "Check whether a LiDAR delivery can support your building model, prepare a LAS file and verify the indexed cloud before tracing a wall.",
+    "scan",
+    [
+      ["projects/project-12/16.webp",null,"Survey positions and coverage","Kayaköy illustrates why the location of the survey matters. These positions document the project survey without implying that this example started as a LAZ file."],
+      ["projects/project-12/20.webp",null,"Transverse sections across the church","A roof outline alone cannot establish the heights of the vaults beneath it. A section makes the missing information easy to identify."]
+    ],
+    [
+      ["Check what was measured","A supplier offers a LAZ tile covering the building. Before converting it, cut a narrow vertical slice through an external wall and an internal room in a point cloud viewer. An airborne survey may describe the roof and adjacent ground but leave the vertical faces empty. Request terrestrial scans for missing façades and interiors, or agree that the deliverable is limited to site context."],
+      ["Prepare a small LAS sample","LAZ is a compressed representation of LAS data. Keep the original and decompress a copy with <a href=\"https://laszip.org/\">LASzip</a> or ask for an uncompressed LAS export. Check the original and output point counts and bounding coordinates. A file extension change alone leaves the data compressed. If the survey spans many tiles, start with one that includes a known corner."],
+      ["Index the cloud in ReCap","Check the <a href=\"https://help.autodesk.com/view/RECAP/ENU/?contextId=supported_file_formats\">ReCap format list</a> for your release. Create a scan project, import LAS and inspect units and elevation. Record any transformation the surveyor supplies. Save the indexed project and keep its linked scan files together. For a registered E57 export, follow the <a href=\"/notes/e57-to-revit/\">E57 workflow</a>."],
+      ["Check a level and a horizontal distance","In Revit, link the indexed point cloud using the agreed reference system. Compare a surveyed distance in plan, then check an independent height in section. If a ground point reads 132.60 m and the agreed local datum is 130.00 m on the same vertical reference, its expected local height is 2.60 m. Resolve unexplained offsets before modelling."],
+      ["Deliver the limits with the model","Mark which faces were measured and which still require evidence. A practical delivery includes the RVT, a sample section and a coverage note. If the receiving team also needs the cloud, follow the <a href=\"/notes/rcp-to-revit/\">RCP and RCS handover checklist</a>."]
     ]
   ]
 ]

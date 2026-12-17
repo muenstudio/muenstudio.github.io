@@ -1,0 +1,12 @@
+section>p{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:.6em 0;border-bottom:1px solid #bbb;font-weight:400}
+th:last-child,td:last-child{text-align:right}
+tr[data-current]{color:#784525;font-weight:bold;background:#eae5da}
+.estimate{background:#e8ebe4;padding:clamp(20px,4vw,48px)}
+.estimate label{display:block;font-weight:600}
+.estimate input{box-sizing:border-box;font:inherit;font-size:24px;width:100%;background:#fff;border:1px solid #697169;padding:.5em;margin:10px 0}
+.estimate p{margin:12px 0 0}
+.estimate output{display:block;font-size:clamp(32px,4vw,54px);letter-spacing:-.05em;line-height:1.2;overflow-wrap:anywhere}
+.estimate .cta{margin-top:20px}
+@media(max-width:680px){.estimate,section>p{margin-top:24px}}

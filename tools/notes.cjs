@@ -26,6 +26,7 @@ module.exports=function build(pages,titles){
 <script defer src="/services/subpage.js?v=3"></script><script defer src="/services/events.js"></script></head>
 <body><nav><a href="/">muen</a><a href="/#services">Services</a><a href="/#contact">Contact ↗</a></nav>
 <main><p class="eyebrow">MUEN Studio / Muzaffer Enes Bulgay</p><h1>Field notes</h1><p class="lede">${description}</p>
+<p><a href="/scan-to-bim-calculator/">Scan-to-BIM cost calculator ↗</a> · <a href="/bim-templates/">Free BIM templates ↗</a></p>
 ${intro}</main><footer><a href="/">Portfolio ↗</a><a href="/#services">Services ↗</a></footer></body></html>\n`)
  pages.set(archive,[])
  const feedItems=[...articles].reverse().map(([id,category,title,summary])=>{
@@ -79,7 +80,7 @@ ${figures[0]}
 ${markup}
 <p>${project!=='project-12'?projectLink:service==='hbim'?pdf:'Autodesk references · '+sources}</p>
 <section><h2>Work with me</h2><div><p>Send a marked-up image or drawing and tell me what you need to receive. I’ll confirm the scope, fee and delivery date before work begins.</p><a class="cta" href="/?service=${service}#contact">Request a pilot quote ↗</a></div></section>
-<aside><h2>Further reading</h2><div>${related}<a href="/notes/">All field notes ↗</a></div></aside></main>
+<aside><h2>Further reading</h2><div>${related}<a href="/bim-templates/">Free BIM templates ↗</a>${service==='scan'?'<a href="/scan-to-bim-calculator/">Scan-to-BIM cost calculator ↗</a>':''}<a href="/notes/">All field notes ↗</a></div></aside></main>
 <footer><span>MUEN Studio · Italy</span><a href="/${servicePath}/">Service details ↗</a></footer></body></html>\n`)
  pages.set(folder,images)
  }

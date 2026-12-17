@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan-to-BIM cost calculator | MUEN Studio</title>
+<meta name="description" content="Estimate the cost of a simple Revit shell from registered point clouds. Enter the gross floor area of all modelled storeys to get a starting fee in euros."><link rel="canonical" href="https://muenstudio.github.io/scan-to-bim-calculator/">
+
+<meta name="robots" content="max-image-preview:large"><link rel="icon" href="/favicon.png">
+<meta property="og:url" content="https://muenstudio.github.io/scan-to-bim-calculator/"><meta property="og:title" content="Scan-to-BIM cost calculator"><meta property="og:description" content="Estimate the cost of a simple Revit shell from registered point clouds. Enter the gross floor area of all modelled storeys to get a starting fee in euros.">
+<meta property="og:image" content="https://muenstudio.github.io/services/media/scan.webp"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/services/notes.css?v=2"><link rel="stylesheet" href="/services/tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Scan-to-BIM cost calculator","description":"Estimate the cost of a simple Revit shell from registered point clouds. Enter the gross floor area of all modelled storeys to get a starting fee in euros.","url":"https://muenstudio.github.io/scan-to-bim-calculator/","image":"https://muenstudio.github.io/services/media/scan.webp","provider":{"@type":"Organization","name":"MUEN Studio","url":"https://muenstudio.github.io/"},"operatingSystem":"Any","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JE53G6HM71"></script>
+<script defer src="/services/subpage.js?v=3"></script><script defer src="/services/events.js?v=4"></script>
+<script defer src="/services/area.js?v=4"></script></head>
+<body><nav><a href="/">muen</a><a href="/notes/">Field notes</a><a href="/?service=scan#contact">Request a quote ↗</a></nav>
+<main><p class="eyebrow">MUEN Studio / Tools</p><h1>Scan-to-BIM cost calculator</h1><p class="lede">Estimate the cost of a simple Revit shell from registered point clouds. Enter the gross floor area of all modelled storeys to get a starting fee in euros.</p>
+
+<section class="area-fee"><div><h2>Floor area</h2><p>Count each floor once. For two floors of 600 m², enter 1200.</p><table><thead><tr><th scope="col" data-i18n="area.2">Floor area</th><th scope="col" data-i18n="area.3">Unit rate</th></tr></thead>
+<tbody>
+<tr data-area="0" data-cents="90"><th scope="row">&lt; 500 m²</th><td>€0.90/m²</td></tr>
+<tr data-area="500" data-cents="70"><th scope="row">500 – &lt; 2 000 m²</th><td>€0.70/m²</td></tr>
+<tr data-area="2000" data-cents="40"><th scope="row">2 000 – &lt; 10 000 m²</th><td>€0.40/m²</td></tr>
+<tr data-area="10000" data-cents="30"><th scope="row">≥ 10 000 m²</th><td>€0.30/m²</td></tr>
+</tbody></table></div>
+<div class="estimate"><label for="area-input">Total floor area (m²)</label>
+<input id="area-input" type="number" step="any" min="0.01" max="999999999" required value="1200">
+<p>Estimated shell fee</p><output for="area-input" aria-live="polite">€840.00</output>
+<p id="working">1,200 m² × €0.70/m²</p><a class="cta" href="/?service=scan&amp;area=1200#contact">Request a fixed quote ↗</a></div></section>
+<section><h2>How the rate works</h2><div><p>One rate applies to the whole area. At 500, 2,000 and 10,000 m² the rate drops for every square metre, so the estimate can decrease at a threshold. A 2,000 m² shell is estimated at €800.</p><p>The calculation runs in your browser. The quote link carries the area to the enquiry form. Nothing is submitted automatically.</p></div></section>
+<section><h2>What is included?</h2><div><p>Simple, repetitive architectural shells from clean registered scans or coordinated CAD. Interior detailing, building services, scan repair, irregular historic fabric and drawings need a separate quote.</p><p>Share a marked floor plan, the survey format and the target Revit version to confirm scope and delivery.</p>
+<a href="/notes/scan-to-bim-quote/">Worked example ↗</a> · <a href="/scan-to-bim/">Scan-to-BIM services ↗</a> · <a href="/bim-templates/">Download the survey brief ↗</a></div></section></main>
+<footer><a href="/#services">MUEN Studio · Italy</a><a href="/?service=scan#contact">Request a quote ↗</a></footer></body></html>
