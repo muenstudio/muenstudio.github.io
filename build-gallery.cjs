@@ -49,9 +49,9 @@ for (const [j,title] of titles.entries()){
 <nav><a href="../../" class="brand">muen</a><a href="../../#services">services</a><a href="../../?service=${i===12||i===13?'hbim':'revit'}#contact">contact</a></nav>
 <main><header><p>Muzaffer Enes Bulgay &nbsp; / &nbsp; ${p.year}</p><h1>${t}</h1>
 <a href="../../#project/${slug}">Open interactive gallery ↗</a></header>
-${i===12?'<p><a href="/notes/kayakoy-hbim/">From point cloud to Revit in four steps · Download three drawings ↗</a></p>':''}
+${i===12?'<p><a href="/services/kayakoy-drawings.pdf">Kayaköy · Three thesis drawings (PDF) ↗</a></p>':''}
 ${gallery}
-<p>${projectNotes(slug)}${byProject(slug).length?' · ':''}<a href="/notes/">All field notes ↗</a></p>
+<p>${projectNotes(slug)}${byProject(slug).length?' · ':''}<a href="/notes/">Journal ↗</a></p>
 </main><footer><a href="../../">← All projects</a><a href="../project-${i%13+1}/">Next project →</a></footer>
 </body></html>`)
 }
